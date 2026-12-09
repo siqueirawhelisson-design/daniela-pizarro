@@ -182,9 +182,6 @@ p + p{margin-top:16px}
 .js .mascara img{transform:scale(1.14);transition:transform 1.8s var(--ease)}
 .js .in > .mascara{clip-path:inset(0 0 0 0 round 999px 999px 8px 8px)}
 .js .in > .mascara img{transform:none}
-.mascara--reta{border-radius:6px}
-.js .mascara--reta{clip-path:inset(0 0 100% 0 round 6px)}
-.js .in > .mascara--reta{clip-path:inset(0 0 0 0 round 6px)}
 
 /* ---------- Títulos que sobem palavra a palavra (máscara por palavra) ---------- */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .12em 0;margin:0 -.08em -.12em 0}
@@ -268,10 +265,10 @@ p + p{margin-top:16px}
 
 /* ---------- Sobre: retrato grande à esquerda, percurso em linha do tempo ---------- */
 .sobre{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--gap-col);align-items:start}
-.sobre__foto{position:sticky;top:110px}
-.sobre__foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.sobre__foto{margin:0}
+.sobre__foto img{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 .sobre__foto figcaption{margin-top:12px;font-size:.8rem;color:var(--texto-suave)}
-@media (max-width:1000px){.sobre{grid-template-columns:1fr}.sobre__foto{position:static;max-width:380px}}
+@media (max-width:1000px){.sobre{grid-template-columns:1fr}.sobre__foto{max-width:380px}}
 .linha-tempo{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--linha);position:relative}
 .linha-tempo::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--acento);transform:scaleX(var(--prog,0));transform-origin:left;transition:transform 1.6s var(--ease-io)}
 .linha-tempo.in{--prog:1}
@@ -442,7 +439,7 @@ p + p{margin-top:16px}
       <p class="eyebrow rv">A minha visão</p>
       <blockquote class="manifesto" id="manifesto" style="margin-top:28px">Cuidar de ti não é uma recompensa, uma obrigação ou algo para quando sobra tempo. É uma <em>escolha consciente</em> e uma <em>estratégia para viver melhor.</em></blockquote>
       <div class="visao__corpo split split--topo">
-        <h2 class="tit">Não acredito em fórmulas <em>universais</em></h2>
+        <h2 class="rv">Não acredito em fórmulas <em>universais</em></h2>
         <div>
           <p class="lead rv">Acredito que o desenvolvimento pessoal começa quando decidimos olhar para nós próprias com mais consciência.</p>
           <p class="rv">Conhecer quem somos, reconhecer o nosso valor, compreender as nossas necessidades e aprender a cuidar de nós são partes de uma vida mais equilibrada e com significado.</p>
@@ -458,7 +455,7 @@ p + p{margin-top:16px}
     <div class="wrap">
       <div class="sec-cab">
         <p class="eyebrow rv">Para quem é</p>
-        <h2 class="tit">Para mulheres que decidiram <em>investir em si</em></h2>
+        <h2 class="rv">Para mulheres que decidiram <em>investir em si</em></h2>
       </div>
       <ol class="reconhece">
         <li class="rv"><p>Queres conhecer-te melhor e perceber quem és nesta fase da tua vida.</p></li>
@@ -477,7 +474,7 @@ p + p{margin-top:16px}
     <div class="wrap">
       <div class="sec-cab">
         <p class="eyebrow rv">Método Cuida-te</p>
-        <h2 class="tit">Quatro dimensões para <em>voltares a ti</em></h2>
+        <h2 class="rv">Quatro dimensões para <em>voltares a ti</em></h2>
         <p class="lead rv">O Método Cuida-te integra autoconhecimento e autocuidado para te ajudar a conheceres-te melhor, reconheceres o teu valor, encontrares equilíbrio e construíres uma vida alinhada com o que desejas.</p>
       </div>
 
@@ -556,13 +553,13 @@ p + p{margin-top:16px}
   <section class="sec" id="sobre">
     <div class="wrap">
       <div class="sobre">
-        <figure class="sobre__foto">
-          <div class="mascara mascara--reta"><img src="assets/img/daniela.webp" alt="Daniela Pizarro, de blazer preto e colar, sobre fundo cinzento" width="1100" height="1077" loading="lazy"></div>
+        <figure class="sobre__foto rv">
+          <div><img src="assets/img/daniela.webp" alt="Daniela Pizarro, de blazer preto e colar, sobre fundo cinzento" width="1100" height="1077" loading="lazy"></div>
           <figcaption>Daniela Pizarro, criadora do Método Cuida-te</figcaption>
         </figure>
         <div>
           <p class="eyebrow rv">Quem é a Daniela</p>
-          <h2 class="tit">Conhece bem os bastidores <em>da decisão</em></h2>
+          <h2 class="rv">Conhece bem os bastidores <em>da decisão</em></h2>
           <p class="lead rv">Daniela Pizarro é Life Coach e SelfCare Coach e trabalha em coaching e desenvolvimento pessoal desde 2019.</p>
           <p class="rv">Antes do coaching construiu um percurso diversificado em consultoria, marketing, coordenação e gestão de projetos, eventos e desenvolvimento de pessoas. Começou numa grande empresa nacional e viveu quatro anos de experiência profissional internacional em São Paulo.</p>
           <p class="rv">Aos 35 anos o corpo deu o primeiro sinal de que algo precisava de mudar mas, como a maioria de nós, ignorou os sinais e continuou. Foi mãe aos 43 e, aos 45, quando o corpo e a mente lhe pediram novamente uma mudança, deixou um emprego fixo que já não lhe trazia alegria nem propósito e decidiu empreender.</p>
@@ -594,7 +591,7 @@ p + p{margin-top:16px}
     <div class="wrap">
       <div class="sec-cab">
         <p class="eyebrow rv">Como posso ajudar</p>
-        <h2 class="tit">Escolhe o acompanhamento <em>certo para ti</em></h2>
+        <h2 class="rv">Escolhe o acompanhamento <em>certo para ti</em></h2>
         <p class="lead rv">Todos começam da mesma forma, com uma conversa gratuita de 30 minutos para perceber o teu pedido e as tuas expectativas.</p>
       </div>
       <div class="servicos">
@@ -644,7 +641,7 @@ p + p{margin-top:16px}
     <div class="wrap">
       <div class="sec-cab">
         <p class="eyebrow rv">Começa por aqui</p>
-        <h2 class="tit">Três formas gratuitas de dar <em>o primeiro passo</em></h2>
+        <h2 class="rv">Três formas gratuitas de dar <em>o primeiro passo</em></h2>
         <p class="lead rv">Podes conhecer a Daniela e experimentar o método antes de decidires qualquer acompanhamento.</p>
       </div>
       <div class="passos">
@@ -678,7 +675,7 @@ p + p{margin-top:16px}
     <div class="wrap split split--topo">
       <div>
         <p class="eyebrow rv">Antes de decidires</p>
-        <h2 class="tit">Perguntas <em>frequentes</em></h2>
+        <h2 class="rv">Perguntas <em>frequentes</em></h2>
       </div>
       <div class="faq rv">
         <details><summary>Tenho de trabalhar as quatro dimensões?</summary><div class="faq__r"><div><p>Não. Podes começar pela dimensão que corresponde ao teu momento e, se fizer sentido, avançar depois para o processo integrado.</p></div></div></details>
@@ -811,7 +808,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
 }), {threshold:.15, rootMargin:'0px 0px -6% 0px'});
 /* a máscara é vigiada pela figura (o clip-path a 100% faz o observador ignorá-la) */
-document.querySelectorAll('.rv,.tit,.hero__figura,.sobre__foto,.linha-tempo').forEach(el => io.observe(el));
+document.querySelectorAll('.rv,.tit,.hero__figura,.linha-tempo').forEach(el => io.observe(el));
 
 /* Manifesto: as palavras acendem à medida que se lê */
 const man = document.getElementById('manifesto');
