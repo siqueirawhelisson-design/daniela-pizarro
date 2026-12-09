@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- PRÉ-VISUALIZAÇÃO: tirar o noindex quando for para o domínio dela -->
+<meta name="robots" content="noindex, nofollow">
+<title>Daniela Pizarro · Life Coach · Método Cuida-te</title>
+<meta name="description" content="Coaching de autoconhecimento e autocuidado para mulheres, com especial enfoque a partir dos 40. Método Cuida-te: Identidade, Valor, Equilíbrio e Propósito.">
+<link rel="icon" href="assets/img/simbolo.png">
+<!-- Fontes da marca (vêm da paleta oficial): Lora nos títulos, Poppins no texto. Auto-alojar antes de publicar (RGPD). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS — paleta oficial da Daniela (logo + ficha Pantone)
+   Papéis: creme (claro dominante) · névoa pêssego (claro alternado)
+           petróleo (escuro profundo, botões) · coral (acento: brilho, nunca massa)
+   As 4 cores das dimensões só aparecem como código do método
+   (filetes de 4px, pontos da faixa), nunca como fundo de bloco.
+   ============================================================ */
+:root{
+  --papel:#FDF7EF;          /* Creme */
+  --nevoa:#F8ECE2;          /* Pêssego muito diluído em creme */
+  --tinta:#26403F;          /* Petróleo: 10.5:1 sobre creme */
+  --tinta-2:#1E3433;        /* rodapé, um tom abaixo */
+  --texto:#26403F;
+  --texto-suave:#5A6B6A;    /* 5.4:1 sobre creme */
+  --acento:#E8643A;         /* Coral: filetes, em, números (3.3:1, só texto grande) */
+  --acento-escuro:#B5441F;  /* Coral escuro: eyebrows e hover do botão, 5.2:1 sobre creme, 5.6:1 com branco */
+  --acento-claro:#F7CDB8;   /* Pêssego: acento sobre petróleo, 7.6:1 */
+  --linha:rgba(38,64,63,.16);
+  --linha-escura:rgba(255,255,255,.16);
+
+  /* Código das 4 dimensões do Método Cuida-te */
+  --identidade:#E8643A;
+  --valor:#F4B63F;
+  --equilibrio:#5FA37F;
+  --proposito:#26403F;
+
+  --f-titulo:'Lora', Georgia, serif;
+  --f-corpo:'Poppins', system-ui, sans-serif;
+
+  --sec:clamp(76px,10vw,136px);
+  --max:1280px;
+  --pad:clamp(20px,5vw,64px);
+  --gap-col:clamp(40px,6vw,90px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:300 16.5px/1.75 var(--f-corpo);color:var(--texto);background:var(--papel);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media (max-width:620px){body{font-size:15.5px}}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+strong{font-weight:500}
+::selection{background:var(--acento);color:#fff}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.saltar{position:absolute;left:-9999px;top:8px;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;z-index:99}
+.saltar:focus{left:8px}
+
+/* ---------- Tipografia ---------- */
+h1,h2,h3{font-family:var(--f-titulo);font-weight:400;color:var(--tinta);text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.6vw,5.2rem);line-height:1.04;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.1;letter-spacing:-.015em;max-width:18ch}
+h3{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.25;font-weight:500}
+h1 em,h2 em{font-style:italic;color:var(--acento)}
+p{max-width:60ch;text-wrap:pretty}
+.lead{font-size:clamp(1.05rem,1.2vw,1.18rem);color:var(--texto-suave)}
+.eyebrow{display:flex;align-items:flex-start;gap:12px;font:600 .76rem/1.6 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-escuro)}
+.eyebrow::before{content:"";flex:none;width:28px;height:1px;margin-top:.8em;background:currentColor;opacity:.6}
+@media (max-width:520px){.eyebrow{letter-spacing:.14em}}
+.eyebrow + h2,.eyebrow + h1{margin-top:20px}
+h2 + p,h2 + .lead{margin-top:22px}
+p + p{margin-top:16px}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:var(--sec) 0}
+.sec--nevoa{background:var(--nevoa)}
+.sec--escura{background:var(--tinta);color:rgba(255,255,255,.8)}
+.sec--escura h2,.sec--escura h3{color:#fff}
+.sec--escura h2 em{color:var(--acento-claro)}
+.sec--escura .eyebrow{color:var(--acento-claro)}
+.sec--escura .lead{color:rgba(255,255,255,.72)}
+.sec-cab{max-width:820px;margin-bottom:clamp(44px,6vw,72px)}
+.split{display:grid;grid-template-columns:1.06fr .94fr;gap:var(--gap-col);align-items:center}
+.split--topo{align-items:start}
+@media (max-width:1000px){.split{grid-template-columns:1fr}}
+
+/* ---------- Botões ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;overflow:hidden;isolation:isolate;
+  padding:16px 30px;border-radius:999px;border:1px solid var(--tinta);
+  font:500 14px/1.2 var(--f-corpo);letter-spacing:.04em;text-decoration:none;
+  background:var(--tinta);color:#fff;transition:color .38s var(--ease),border-color .38s}
+/* varrimento em coral escuro (e não no coral da marca) para o texto branco manter 5.6:1 */
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acento-escuro);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.btn:hover{border-color:var(--acento-escuro)}
+.btn:hover::before{transform:scaleX(1)}
+.btn .seta{transition:transform .3s var(--ease)}
+.btn:hover .seta{transform:translateX(4px)}
+.btn--linha{background:transparent;color:var(--tinta)}
+.btn--linha:hover{color:#fff}
+.sec--escura .btn{background:#fff;color:var(--tinta);border-color:#fff}
+.sec--escura .btn:hover{color:#fff;border-color:var(--acento-escuro)}
+.link{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .3s}
+.link:hover{color:var(--acento-escuro)}
+.micro{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.86rem;color:var(--texto-suave)}
+.micro::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acento)}
+
+/* ---------- Header fixo ---------- */
+.topo{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px}
+.topo__logo{display:block;flex:none}
+.topo__logo img{height:40px;width:auto;transform-origin:left center;transition:transform .35s var(--ease)}
+.topo__nav{display:flex;gap:28px;list-style:none}
+.topo__nav a{font-size:.86rem;font-weight:400;text-decoration:none;color:var(--texto);transition:color .3s}
+.topo__nav a:hover{color:var(--acento-escuro)}
+.topo.rolado{background:rgba(253,247,239,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linha)}
+.topo.rolado .topo__logo img{transform:scale(.86)}
+.topo__acoes{display:flex;align-items:center;gap:12px}
+.topo .btn{padding:12px 22px;font-size:13px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--linha);border-radius:50%;background:transparent;cursor:pointer;position:relative}
+.burger span,.burger span::before{position:absolute;left:13px;right:13px;height:1.5px;background:var(--tinta);content:"";transition:transform .3s var(--ease)}
+.burger span{top:18px}
+.burger span::before{left:0;right:0;top:6px}
+@media (max-width:1060px){.topo__nav{display:none}.burger{display:block}}
+@media (max-width:620px){.topo .btn{display:none}.topo__logo img{height:34px}}
+
+/* Menu mobile em ecrã cheio, links numerados */
+.menu{position:fixed;inset:0;z-index:60;background:var(--tinta);color:#fff;padding:96px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;
+  opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
+.menu.aberto{opacity:1;visibility:visible}
+.menu ol{list-style:none;counter-reset:m}
+.menu li{counter-increment:m;border-top:1px solid var(--linha-escura)}
+.menu li a{display:flex;align-items:baseline;gap:18px;padding:16px 0;font:400 clamp(1.7rem,7vw,2.4rem)/1.2 var(--f-titulo);text-decoration:none}
+.menu li a::before{content:counter(m,decimal-leading-zero);font:500 .8rem var(--f-corpo);color:var(--acento-claro);letter-spacing:.1em}
+.menu__fechar{position:absolute;top:18px;right:var(--pad);width:44px;height:44px;border:1px solid var(--linha-escura);border-radius:50%;background:transparent;color:#fff;font:300 1.6rem/1 var(--f-corpo);cursor:pointer}
+.menu .btn{background:#fff;color:var(--tinta);border-color:#fff;align-self:flex-start}
+
+/* ---------- Hero ---------- */
+.hero{min-height:min(100svh,940px);display:flex;align-items:center;padding:132px 0 72px;background:var(--papel)}
+.hero .split{grid-template-columns:1.1fr .9fr;align-items:center;width:100%}
+/* ---------- Retrato em arco ---------- */
+.arco{border-radius:999px 999px 8px 8px;overflow:hidden;aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero .lead{margin-top:26px;max-width:40ch}
+.hero__ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px}
+.hero__figura{position:relative;max-width:470px;justify-self:end;width:100%}
+.hero__figura .arco{object-position:50% 25%}
+.sobre__foto{max-width:400px;margin-bottom:40px}
+.sobre__foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:8px}
+@media (max-width:1000px){.sobre__foto{max-width:340px}}
+/* legenda da foto: nome + título, como no post dela */
+.hero__legenda{margin-top:16px;display:flex;justify-content:space-between;gap:12px;font-size:.82rem;color:var(--texto-suave);border-top:1px solid var(--linha);padding-top:12px}
+.hero__legenda strong{color:var(--tinta)}
+.factos{display:flex;flex-wrap:wrap;gap:18px 0;margin-top:48px;border-top:1px solid var(--linha);padding-top:22px}
+.factos div{padding:0 24px;border-left:1px solid var(--linha)}
+.factos div:first-child{padding-left:0;border-left:0}
+.factos strong{display:block;font:400 clamp(1.35rem,2vw,1.7rem)/1.15 var(--f-titulo);color:var(--tinta)}
+.factos span{font-size:.82rem;color:var(--texto-suave)}
+@media (max-width:1000px){.hero .split{grid-template-columns:1fr}.hero__figura{justify-self:start;max-width:400px}}
+@media (max-width:520px){.factos div{padding:0 16px}}
+
+/* ---------- Faixa corrida: as 4 dimensões, cada ponto na cor da sua ---------- */
+.faixa{background:var(--tinta);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.faixa__trilho{display:inline-flex;gap:36px;animation:correr 38s linear infinite;font:italic 400 1.2rem var(--f-titulo)}
+.faixa__trilho span{display:inline-flex;align-items:center;gap:36px}
+.faixa__trilho span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--identidade)}
+.faixa__trilho span:nth-child(4n+2)::after{background:var(--valor)}
+.faixa__trilho span:nth-child(4n+3)::after{background:var(--equilibrio)}
+.faixa__trilho span:nth-child(4n+4)::after{background:var(--acento-claro)}
+@keyframes correr{to{transform:translateX(-50%)}}
+
+/* ---------- Visão ---------- */
+.citacao{margin-top:36px;padding-left:24px;border-left:2px solid var(--acento);font:italic 400 clamp(1.15rem,1.6vw,1.4rem)/1.5 var(--f-titulo);color:var(--tinta);max-width:34ch}
+
+/* ---------- Lista editorial (filetes + numeração) ---------- */
+.lista{list-style:none;border-top:1px solid var(--linha);counter-reset:n}
+.lista li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid var(--linha);counter-increment:n}
+.lista li::before{content:counter(n,decimal-leading-zero);font:italic 400 1.4rem/1.2 var(--f-titulo);color:var(--acento)}
+.lista h3{font-size:clamp(1.15rem,1.6vw,1.35rem)}
+.lista h3 + p{margin-top:6px;color:var(--texto-suave)}
+.sec--escura .lista,.sec--escura .lista li{border-color:var(--linha-escura)}
+.sec--escura .lista li::before{color:var(--acento-claro)}
+.sec--escura .lista p{font-size:clamp(1rem,1.3vw,1.12rem);color:rgba(255,255,255,.86)}
+.lista--2col{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap-col);border-top:0}
+.lista--2col li{border-top:1px solid var(--linha-escura)}
+@media (max-width:860px){.lista--2col{grid-template-columns:1fr}.lista--2col li + li{border-top:0}}
+.nota-fim{margin-top:40px;font:italic 400 1.15rem/1.5 var(--f-titulo);color:var(--acento-claro)}
+
+/* ---------- Método: 4 dimensões ---------- */
+.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,3vw,44px)}
+.dim{border-top:4px solid var(--c);padding-top:26px;display:flex;flex-direction:column}
+.dim__num{font:italic 400 1rem var(--f-titulo);color:var(--texto-suave)}
+.dim h3{margin-top:6px}
+.dim__foco{margin-top:6px;font:600 .7rem/1.5 var(--f-corpo);letter-spacing:.16em;text-transform:uppercase;color:var(--texto-suave)}
+.dim__frase{margin-top:16px}
+.dim__pergunta{margin-top:18px;font:italic 400 1.12rem/1.45 var(--f-titulo);color:var(--tinta)}
+.dim__temas{margin-top:auto;padding-top:22px;font-size:.85rem;line-height:1.6;color:var(--texto-suave)}
+.dim__temas::before{content:"";display:block;border-top:1px solid var(--linha);margin-bottom:16px}
+.dim__temas b{display:block;font-weight:500;color:var(--tinta);margin-bottom:4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:1100px){.dims{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.dims{grid-template-columns:1fr}}
+
+.como{margin-top:clamp(64px,8vw,104px)}
+.como .lista{margin-top:28px}
+.roda{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center;padding-top:36px;border-top:1px solid var(--linha)}
+.roda h3{font-size:clamp(1.3rem,2vw,1.6rem)}
+.roda p{margin-top:8px;color:var(--texto-suave)}
+@media (max-width:860px){.roda{grid-template-columns:1fr}}
+
+/* ---------- Sobre ---------- */
+.percurso{list-style:none;border-top:1px solid var(--linha)}
+.percurso li{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--linha)}
+.percurso strong{font:400 clamp(2rem,3.4vw,2.8rem)/1 var(--f-titulo);color:var(--acento)}
+.percurso small{display:block;font-size:.78rem;color:var(--texto-suave);letter-spacing:.06em}
+.credenciais{margin-top:40px}
+.credenciais h3{font:600 .76rem/1.6 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-escuro)}
+.credenciais ul{list-style:none;margin-top:14px}
+.credenciais li{padding:10px 0 10px 22px;position:relative;border-bottom:1px solid var(--linha);font-size:.94rem}
+.credenciais li::before{content:"";position:absolute;left:0;top:1.25em;width:10px;height:1px;background:var(--acento)}
+@media (max-width:520px){.percurso li{grid-template-columns:76px 1fr}}
+
+/* ---------- Serviços ---------- */
+.servicos{border-top:1px solid var(--linha)}
+.serv{display:grid;grid-template-columns:72px .9fr 1.1fr;gap:20px clamp(24px,4vw,64px);padding:clamp(32px,4vw,44px) 0;border-bottom:1px solid var(--linha)}
+.serv__letra{font:italic 400 2rem/1 var(--f-titulo);color:var(--acento)}
+.serv__tag{display:inline-block;margin-top:12px;font-size:.78rem;font-weight:500;letter-spacing:.06em;color:var(--texto-suave);border:1px solid var(--linha);border-radius:999px;padding:4px 14px}
+.serv__corpo p{color:var(--texto)}
+.serv__corpo ul{list-style:none;margin-top:14px}
+.serv__corpo li{padding:8px 0 8px 22px;position:relative;font-size:.94rem;color:var(--texto-suave)}
+.serv__corpo li b{font-weight:500;color:var(--tinta)}
+.serv__corpo li::before{content:"";position:absolute;left:0;top:1.3em;width:10px;height:1px;background:var(--acento)}
+.serv__corpo .link{display:inline-block;margin-top:20px;font-size:.92rem}
+@media (max-width:900px){.serv{grid-template-columns:52px 1fr}.serv__corpo{grid-column:2}}
+
+/* ---------- Começa sem pagar ---------- */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,48px);counter-reset:p}
+.passo{border-top:1px solid var(--linha);padding-top:26px;counter-increment:p;display:flex;flex-direction:column}
+.passo::before{content:"Passo " counter(p);font:600 .72rem/1.6 var(--f-corpo);letter-spacing:.18em;text-transform:uppercase;color:var(--acento-escuro)}
+.passo h3{margin-top:12px}
+.passo p{margin-top:12px;color:var(--texto-suave)}
+.passo__acao{margin-top:auto;padding-top:26px}
+.passo__breve{display:inline-block;font-size:.86rem;font-weight:500;color:var(--texto-suave);border-bottom:1px dashed var(--linha);padding-bottom:2px}
+@media (max-width:900px){.passos{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:860px;border-top:1px solid var(--linha)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;list-style:none;font:400 clamp(1.1rem,1.6vw,1.32rem)/1.35 var(--f-titulo);color:var(--tinta)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--linha);border-radius:50%;font:300 1.3rem/1 var(--f-corpo);transition:transform .35s var(--ease),background .35s,color .35s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--tinta);color:#fff}
+.faq details p{padding:0 0 24px;color:var(--texto-suave)}
+
+/* ---------- CTA final + rodapé ---------- */
+.fecho h2{max-width:20ch}
+.fecho .lead{max-width:46ch}
+.fecho .btn{margin-top:36px}
+.rodape{background:var(--tinta-2);color:rgba(255,255,255,.66);padding:64px 0 32px;font-size:.9rem}
+.rodape a{color:#fff;text-decoration:none}
+.rodape a:hover{text-decoration:underline;text-underline-offset:3px}
+.rodape__grelha{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.rodape__marca{font:400 1.6rem/1.2 var(--f-titulo);color:#fff}
+.rodape__frase{margin-top:10px;font:italic 400 1.05rem var(--f-titulo);color:var(--acento-claro)}
+.rodape__contactos{list-style:none;display:grid;gap:8px}
+.rodape__contactos span{display:inline-block;min-width:96px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+@media (max-width:760px){.rodape__grelha{grid-template-columns:1fr}}
+.rodape a.credito{color:inherit;text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
+.credito strong{color:var(--acento-claro);font-weight:600}
+.credito:hover strong{text-decoration:underline;text-underline-offset:3px}
+.rodape__base{margin-top:48px;padding-top:20px;border-top:1px solid var(--linha-escura);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- CTA fixo mobile ---------- */
+.cta-fixo{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;display:none;justify-content:center;transform:translateY(140%);transition:transform .45s var(--ease)}
+.cta-fixo .btn{width:100%;justify-content:center;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.cta-fixo.on{transform:none}
+@media (max-width:860px){.cta-fixo{display:flex}}
+
+/* ---------- Reveal ---------- */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="topo__logo" href="#" aria-label="Daniela Pizarro, Life Coach, voltar ao início"><img src="assets/img/logo.png" alt="Daniela Pizarro, Life Coach" width="622" height="132"></a>
+    <ul class="topo__nav">
+      <li><a href="#visao">Visão</a></li>
+      <li><a href="#metodo">Método Cuida-te</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Como posso ajudar</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="topo__acoes">
+      <a class="btn" data-wa="header" href="#">Conversa gratuita</a>
+      <button class="burger" id="abrirMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu">
+  <button class="menu__fechar" id="fecharMenu" aria-label="Fechar menu">×</button>
+  <ol>
+    <li><a href="#visao">Visão</a></li>
+    <li><a href="#metodo">Método Cuida-te</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Como posso ajudar</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ol>
+  <a class="btn" data-wa="menu" href="#">Marcar conversa gratuita <span class="seta">→</span></a>
+</nav>
+
+<main id="conteudo">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow rv">Coaching · Autoconhecimento · Autocuidado</p>
+        <!-- Frase de marca: a Daniela pede que leve sempre ponto final (exceção à regra dos títulos) -->
+        <h1 class="rv" style="--i:1">Cuidar de ti não é luxo. É <em>estratégia.</em></h1>
+        <p class="lead rv" style="--i:2">Acompanho mulheres que querem conhecer-se melhor, reconhecer o seu valor, cuidar de si e construir uma vida mais equilibrada e alinhada com aquilo que desejam.</p>
+        <div class="hero__ctas rv" style="--i:3">
+          <a class="btn" data-roda href="#comecar">Faz a tua avaliação gratuita <span class="seta">→</span></a>
+          <a class="link" href="#metodo">Conhece o Método Cuida-te ↓</a>
+        </div>
+        <div class="factos rv" style="--i:4">
+          <div><strong>Desde 2019</strong><span>em coaching e desenvolvimento pessoal</span></div>
+          <div><strong>4 dimensões</strong><span>no Método Cuida-te</span></div>
+          <div><strong>Online</strong><span>ou presencial</span></div>
+        </div>
+      </div>
+      <figure class="hero__figura rv" style="--i:2">
+        <img class="arco" src="assets/img/daniela-retrato.webp" alt="Daniela Pizarro, de blazer preto, sobre fundo claro, a sorrir para a câmara" width="1122" height="1402">
+        <figcaption class="hero__legenda"><strong>Daniela Pizarro</strong><span>Life Coach e SelfCare Coach</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="faixa" aria-hidden="true"><div class="faixa__trilho">
+    <span>Identidade</span><span>Valor</span><span>Equilíbrio</span><span>Propósito</span>
+    <span>Identidade</span><span>Valor</span><span>Equilíbrio</span><span>Propósito</span>
+    <span>Identidade</span><span>Valor</span><span>Equilíbrio</span><span>Propósito</span>
+    <span>Identidade</span><span>Valor</span><span>Equilíbrio</span><span>Propósito</span>
+  </div></div>
+
+  <!-- VISÃO -->
+  <section class="sec" id="visao">
+    <div class="wrap split split--topo">
+      <div>
+        <p class="eyebrow rv">01 · A minha visão</p>
+        <h2 class="rv">Não acredito em fórmulas <em>universais</em></h2>
+        <blockquote class="citacao rv">Cuidar de ti não é uma recompensa, uma obrigação ou algo para quando sobra tempo. É uma escolha consciente e uma estratégia para viver melhor.</blockquote>
+      </div>
+      <div>
+        <p class="lead rv">Acredito que o desenvolvimento pessoal começa quando decidimos olhar para nós próprias com mais consciência.</p>
+        <p class="rv">Conhecer quem somos, reconhecer o nosso valor, compreender as nossas necessidades e aprender a cuidar de nós são partes de uma vida mais equilibrada e com significado.</p>
+        <p class="rv">Cada mulher tem uma história, um contexto, necessidades e objetivos diferentes. Por isso o acompanhamento é individualizado, respeita o teu momento de vida e ajuda-te a encontrar as tuas próprias respostas.</p>
+        <p class="rv">O meu trabalho integra coaching, reflexão, autoconhecimento e desenvolvimento pessoal, para transformar consciência em escolhas e escolhas em ação.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM É -->
+  <section class="sec sec--escura" id="para-quem">
+    <div class="wrap">
+      <div class="sec-cab">
+        <p class="eyebrow rv">02 · Para quem é</p>
+        <h2 class="rv">Para mulheres que decidiram <em>investir em si</em></h2>
+      </div>
+      <ol class="lista lista--2col">
+        <li class="rv"><p>Queres conhecer-te melhor e perceber quem és nesta fase da tua vida.</p></li>
+        <li class="rv" style="--i:1"><p>Queres recuperar a confiança e fortalecer a tua autoestima.</p></li>
+        <li class="rv" style="--i:2"><p>Queres cuidar do teu bem-estar físico, emocional e mental de forma sustentável.</p></li>
+        <li class="rv" style="--i:3"><p>Queres construir uma nova relação contigo própria.</p></li>
+        <li class="rv" style="--i:4"><p>Passaste os 40 e vês esta fase como a oportunidade de redefinir prioridades e começar um novo capítulo.</p></li>
+        <li class="rv" style="--i:5"><p>Sentes que está na altura de fazer escolhas mais alinhadas com aquilo que desejas para a tua vida.</p></li>
+      </ol>
+      <p class="nota-fim rv">Não precisas de ter tudo resolvido para começar.</p>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="sec sec--nevoa" id="metodo">
+    <div class="wrap">
+      <div class="sec-cab">
+        <p class="eyebrow rv">03 · Método Cuida-te</p>
+        <h2 class="rv">Quatro dimensões para <em>voltares a ti</em></h2>
+        <p class="lead rv">O Método Cuida-te integra autoconhecimento e autocuidado para te ajudar a conheceres-te melhor, reconheceres o teu valor, encontrares equilíbrio e construíres uma vida alinhada com o que desejas.</p>
+      </div>
+
+      <div class="dims">
+        <article class="dim rv" style="--c:var(--identidade)">
+          <span class="dim__num">01</span>
+          <h3>Identidade</h3>
+          <span class="dim__foco">Autoconhecimento e consciência</span>
+          <p class="dim__frase">Conhecer-me para compreender quem sou.</p>
+          <p class="dim__pergunta">Quem sou eu nesta fase da minha vida?</p>
+          <p class="dim__temas"><b>Temas</b>História pessoal, valores e crenças, emoções e necessidades, papéis ao longo da vida, padrões pessoais.</p>
+        </article>
+        <article class="dim rv" style="--c:var(--valor);--i:1">
+          <span class="dim__num">02</span>
+          <h3>Valor</h3>
+          <span class="dim__foco">Autoestima e valorização pessoal</span>
+          <p class="dim__frase">Reconhecer-me para assumir o meu valor.</p>
+          <p class="dim__pergunta">Que valor reconheço em mim e que lugar ocupo na minha própria vida?</p>
+          <p class="dim__temas"><b>Temas</b>Autoestima e autoaceitação, autoconfiança, merecimento, limites pessoais, relações e comunicação, voz própria.</p>
+        </article>
+        <article class="dim rv" style="--c:var(--equilibrio);--i:2">
+          <span class="dim__num">03</span>
+          <h3>Equilíbrio</h3>
+          <span class="dim__foco">Autocuidado e bem-estar integral</span>
+          <p class="dim__frase">Cuidar de mim para viver melhor.</p>
+          <p class="dim__pergunta">O que preciso de mudar para cuidar melhor de mim?</p>
+          <p class="dim__temas"><b>Temas</b>Autocuidado físico, emocional e mental, alimentação e movimento, descanso e sono, gestão do stress, energia e vitalidade, hábitos sustentáveis, com inspiração na medicina de estilo de vida.</p>
+        </article>
+        <article class="dim rv" style="--c:var(--proposito);--i:3">
+          <span class="dim__num">04</span>
+          <h3>Propósito</h3>
+          <span class="dim__foco">Direção, escolhas e transformação</span>
+          <p class="dim__frase">Escolher-me para construir o que quero viver.</p>
+          <p class="dim__pergunta">Que vida quero construir a partir de agora?</p>
+          <p class="dim__temas"><b>Temas</b>Significado, visão de futuro, objetivos e prioridades, tomada de decisão, mudança e novos projetos, planeamento e ação.</p>
+        </article>
+      </div>
+
+      <div class="como split split--topo">
+        <div>
+          <h3 class="rv">Como funciona</h3>
+          <p class="rv" style="margin-top:14px;color:var(--texto-suave)">O método não é um percurso rígido. O autoconhecimento é a base, mas podes começar pela dimensão que corresponde ao teu momento.</p>
+        </div>
+        <ol class="lista">
+          <li class="rv"><div><h3>Por dimensão</h3><p>Trabalhas só Identidade, Valor, Equilíbrio ou Propósito.</p></div></li>
+          <li class="rv" style="--i:1"><div><h3>Processo integrado</h3><p>Acompanhamento personalizado pelas quatro dimensões, ao teu ritmo.</p></div></li>
+          <li class="rv" style="--i:2"><div><h3>Experiências temáticas</h3><p>Workshops, programas de grupo e masterclasses sobre uma dimensão ou tema.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="roda rv">
+        <div>
+          <h3>Roda Cuida-te</h3>
+          <p>Uma ferramenta de reflexão e diagnóstico que mostra onde estás em cada uma das quatro dimensões.</p>
+        </div>
+        <a class="btn" data-roda href="#comecar">Descobre por onde podes começar <span class="seta">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="sec" id="sobre">
+    <div class="wrap split split--topo">
+      <div>
+        <p class="eyebrow rv">04 · Quem é a Daniela</p>
+        <h2 class="rv">Conhece bem os bastidores <em>da decisão</em></h2>
+        <p class="lead rv">Daniela Pizarro é Life Coach e SelfCare Coach e trabalha em coaching e desenvolvimento pessoal desde 2019.</p>
+        <p class="rv">Antes do coaching construiu um percurso diversificado em consultoria, marketing, coordenação e gestão de projetos, eventos e desenvolvimento de pessoas. Começou numa grande empresa nacional e viveu quatro anos de experiência profissional internacional em São Paulo.</p>
+        <p class="rv">Aos 35 anos o corpo deu o primeiro sinal de que algo precisava de mudar mas, como a maioria de nós, ignorou os sinais e continuou. Foi mãe aos 43 e, aos 45, quando o corpo e a mente lhe pediram novamente uma mudança, deixou um emprego fixo que já não lhe trazia alegria nem propósito e decidiu empreender.</p>
+        <p class="rv">Desde então investe em autoconhecimento e formação, e esse caminho aprofundou o seu interesse pelo comportamento humano, pela inteligência emocional e pelo bem-estar integral. É a criadora do Método Cuida-te.</p>
+      </div>
+      <div>
+        <figure class="sobre__foto rv"><img src="assets/img/daniela.webp" alt="Daniela Pizarro, de blazer preto e colar, sobre fundo cinzento" width="1100" height="1077" loading="lazy"></figure>
+        <ol class="percurso">
+          <li class="rv"><strong>4</strong><p>anos de experiência profissional internacional em São Paulo</p></li>
+          <li class="rv" style="--i:1"><strong>35</strong><p>o corpo deu o primeiro sinal de que algo precisava de mudar</p></li>
+          <li class="rv" style="--i:2"><strong>43</strong><p>foi mãe</p></li>
+          <li class="rv" style="--i:3"><strong>45</strong><p>deixou o emprego fixo e decidiu empreender</p></li>
+        </ol>
+        <div class="credenciais rv">
+          <h3>Formação</h3>
+          <ul>
+            <li>Certificada em Life, Professional &amp; Leader Coaching</li>
+            <li>Facilitadora certificada Points of You®, com workshops regulares</li>
+            <li>Facilitadora certificada Unfolding Your Life Vision</li>
+            <li>Trabalho inspirado nos princípios da medicina de estilo de vida</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="sec sec--nevoa" id="servicos">
+    <div class="wrap">
+      <div class="sec-cab">
+        <p class="eyebrow rv">05 · Como posso ajudar</p>
+        <h2 class="rv">Escolhe o acompanhamento <em>certo para ti</em></h2>
+        <p class="lead rv">Todos começam da mesma forma, com uma conversa gratuita de 30 minutos para perceber o teu pedido e as tuas expectativas.</p>
+      </div>
+      <div class="servicos">
+        <article class="serv rv">
+          <span class="serv__letra">A</span>
+          <div><h3>Coaching individual</h3><span class="serv__tag">Sessões 1:1 · online ou presencial</span></div>
+          <div class="serv__corpo">
+            <p>Acompanhamento personalizado, adaptado ao teu pedido e aos teus objetivos. Pode trabalhar uma dimensão do Método Cuida-te ou outros temas como autoconhecimento, autoestima e confiança, autocuidado e equilíbrio, mudança de vida, clareza e decisão ou propósito.</p>
+            <a class="link" data-wa="individual" href="#">Marca uma conversa gratuita de 30 minutos →</a>
+          </div>
+        </article>
+        <article class="serv rv">
+          <span class="serv__letra">B</span>
+          <div><h3>Mentoria Cuida-te</h3><span class="serv__tag">Processo individual estruturado</span></div>
+          <div class="serv__corpo">
+            <p>Um processo com objetivos definidos e ferramentas práticas, nascido da experiência pessoal e profissional da Daniela. Pode partir de uma dimensão ou integrar as quatro.</p>
+            <a class="link" data-wa="mentoria" href="#">Marca uma conversa gratuita de 30 minutos →</a>
+          </div>
+        </article>
+        <article class="serv rv">
+          <span class="serv__letra">C</span>
+          <div><h3>Coaching de grupo</h3><span class="serv__tag">Turmas em março e setembro</span></div>
+          <div class="serv__corpo">
+            <p>Um programa em grupo do Método Cuida-te para trabalhar temas comuns, partilhar experiências e criar novas estratégias de mudança.</p>
+            <a class="link" data-wa="grupo" href="#">Marca uma conversa gratuita de 30 minutos →</a>
+          </div>
+        </article>
+        <article class="serv rv">
+          <span class="serv__letra">D</span>
+          <div><h3>Workshops e experiências</h3><span class="serv__tag">Sessões práticas em grupo</span></div>
+          <div class="serv__corpo">
+            <p>Sessões práticas e participativas, em grupo.</p>
+            <ul>
+              <li><b>Workshops Points of You®</b>, com ferramentas visuais e associativas que estimulam a reflexão, a comunicação e o autoconhecimento.</li>
+              <li><b>O Meu Mapa Cuida-te</b>, um workshop de vision board para construíres a tua visão de futuro, objetivos e intenções.</li>
+              <li><b>Workshops temáticos</b> dedicados a cada dimensão: Identidade, Valor, Equilíbrio e Propósito.</li>
+            </ul>
+            <a class="link" data-wa="workshops" href="#">Marca uma conversa gratuita de 30 minutos →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMEÇA SEM PAGAR -->
+  <section class="sec" id="comecar">
+    <div class="wrap">
+      <div class="sec-cab">
+        <p class="eyebrow rv">06 · Começa por aqui</p>
+        <h2 class="rv">Três formas gratuitas de dar <em>o primeiro passo</em></h2>
+        <p class="lead rv">Podes conhecer a Daniela e experimentar o método antes de decidires qualquer acompanhamento.</p>
+      </div>
+      <div class="passos">
+        <article class="passo rv">
+          <h3>Avaliação Roda Cuida-te</h3>
+          <p>Descobre em que dimensão estás mais forte e onde precisas de mais cuidado.</p>
+          <div class="passo__acao" data-roda-acao>
+            <a class="btn btn--linha" data-roda href="#">Faz a tua avaliação gratuita <span class="seta">→</span></a>
+          </div>
+        </article>
+        <article class="passo rv" style="--i:1">
+          <h3>Masterclass gratuita</h3>
+          <p>Um vídeo de 15 a 20 minutos com workbook, de acesso imediato depois de deixares o teu nome e email.</p>
+          <div class="passo__acao" data-masterclass-acao>
+            <a class="btn btn--linha" data-masterclass href="#">Quero ver a masterclass <span class="seta">→</span></a>
+          </div>
+        </article>
+        <article class="passo rv" style="--i:2">
+          <h3>Conversa de 30 minutos</h3>
+          <p>Para perceber o teu pedido e as tuas expectativas e escolher o acompanhamento certo para ti.</p>
+          <div class="passo__acao">
+            <a class="btn" data-wa="conversa" href="#">Quero marcar a minha conversa <span class="seta">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec sec--nevoa" id="faq">
+    <div class="wrap split split--topo">
+      <div>
+        <p class="eyebrow rv">Antes de decidires</p>
+        <h2 class="rv">Perguntas <em>frequentes</em></h2>
+      </div>
+      <div class="faq rv">
+        <details><summary>Tenho de trabalhar as quatro dimensões?</summary><p>Não. Podes começar pela dimensão que corresponde ao teu momento e, se fizer sentido, avançar depois para o processo integrado.</p></details>
+        <details><summary>As sessões são online ou presenciais?</summary><p>O coaching individual pode ser online ou presencial. Na conversa gratuita escolhemos o formato que funciona melhor para ti.</p></details>
+        <details><summary>Para que serve a conversa gratuita de 30 minutos?</summary><p>Para perceber o teu pedido e as tuas expectativas e escolher contigo o acompanhamento certo. Podes marcá-la <a class="link" data-wa="faq" href="#">pelo WhatsApp</a>.</p></details>
+        <details><summary>Quando começam as turmas de grupo?</summary><p>As turmas do coaching de grupo abrem em março e setembro. Envia uma mensagem <a class="link" data-wa="turmas" href="#">pelo WhatsApp</a> para saberes as datas da próxima.</p></details>
+        <details><summary>O método é só para mulheres com mais de 40 anos?</summary><p>Tenho especial interesse nas mulheres a partir dos 40, mas o acompanhamento é individualizado e respeita o momento de vida de cada mulher, seja ele qual for.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FECHO -->
+  <section class="sec sec--escura fecho" id="fecho">
+    <div class="wrap">
+      <p class="eyebrow rv">Daniela Pizarro · Método Cuida-te</p>
+      <h2 class="rv">Não precisas de esperar que alguma coisa mude para <em>começares a cuidar de ti</em></h2>
+      <p class="lead rv">Podes começar agora, a partir de onde estás, com aquilo que és e com aquilo que desejas construir.</p>
+      <a class="btn rv" data-wa="fecho" href="#">Quero marcar a minha conversa gratuita <span class="seta">→</span></a>
+      <p class="micro rv" style="color:rgba(255,255,255,.66)">Conversa gratuita de 30 minutos, para escolhermos juntas o melhor caminho.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="contacto">
+  <div class="wrap">
+    <div class="rodape__grelha">
+      <div>
+        <p class="rodape__marca">Daniela Pizarro</p>
+        <p class="rodape__frase">Cuidar de ti não é luxo. É estratégia.</p>
+      </div>
+      <ul class="rodape__contactos">
+        <li><span>WhatsApp</span><a data-wa="rodape" href="#">+351 968 847 705</a></li>
+        <li><span>Email</span><a id="email" href="#">danielapizarro.coach@icloud.com</a></li>
+        <li id="linhaInsta"><span>Instagram</span><a id="insta" href="#" target="_blank" rel="noopener">PENDENTE</a></li>
+        <li><span>Reclamações</span><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></li>
+      </ul>
+    </div>
+    <div class="rodape__base">
+      <span>© <span id="ano"></span> Daniela Pizarro Coach</span>
+      <a class="credito" href="https://www.instagram.com/ogrupocado/" target="_blank" rel="noopener">Design e desenvolvimento: <strong>Grupo Cado</strong></a>
+    </div>
+  </div>
+</footer>
+
+<div class="cta-fixo" id="ctaFixo"><a class="btn" data-wa="mobile" href="#">Marcar conversa gratuita <span class="seta">→</span></a></div>
+
+<script>
+/* ===== DADOS — tudo o que muda fica aqui ===== */
+const DADOS = {
+  whatsapp: '351968847705',
+  email: 'danielapizarro.coach@icloud.com',
+  instagram: '',      // PENDENTE: URL do Instagram da Daniela (vazio = linha escondida)
+  roda: '',           // PENDENTE: link da avaliação Roda Cuida-te (vazio = botões levam à secção "Começa por aqui")
+  masterclass: '',    // PENDENTE: página da masterclass com formulário de nome e email
+  mensagens: {
+    header:     'Olá Daniela! Vi o teu site e gostava de marcar a conversa gratuita de 30 minutos.',
+    menu:       'Olá Daniela! Vi o teu site e gostava de marcar a conversa gratuita de 30 minutos.',
+    mobile:     'Olá Daniela! Vi o teu site e gostava de marcar a conversa gratuita de 30 minutos.',
+    individual: 'Olá Daniela! Tenho interesse no coaching individual e gostava de marcar a conversa gratuita de 30 minutos.',
+    mentoria:   'Olá Daniela! Tenho interesse na Mentoria Cuida-te e gostava de marcar a conversa gratuita de 30 minutos.',
+    grupo:      'Olá Daniela! Tenho interesse no coaching de grupo do Método Cuida-te. Quando começa a próxima turma?',
+    workshops:  'Olá Daniela! Gostava de saber mais sobre os próximos workshops.',
+    conversa:   'Olá Daniela! Quero marcar a minha conversa gratuita de 30 minutos.',
+    faq:        'Olá Daniela! Quero marcar a conversa gratuita de 30 minutos.',
+    turmas:     'Olá Daniela! Quando começa a próxima turma do coaching de grupo?',
+    fecho:      'Olá Daniela! Quero marcar a minha conversa gratuita de 30 minutos.',
+    rodape:     'Olá Daniela! Tenho uma dúvida.'
+  }
+};
+
+document.documentElement.classList.add('js');
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+/* WhatsApp: mensagem própria por botão */
+document.querySelectorAll('[data-wa]').forEach(a => {
+  const msg = DADOS.mensagens[a.dataset.wa] || DADOS.mensagens.conversa;
+  a.href = `https://wa.me/${DADOS.whatsapp}?text=${encodeURIComponent(msg)}`;
+  a.target = '_blank'; a.rel = 'noopener';
+});
+
+/* Email e Instagram */
+document.getElementById('email').href = 'mailto:' + DADOS.email;
+if (DADOS.instagram) {
+  const ig = document.getElementById('insta');
+  ig.href = DADOS.instagram;
+  ig.textContent = '@' + DADOS.instagram.replace(/\/+$/,'').split('/').pop();
+} else {
+  document.getElementById('linhaInsta').hidden = true;
+}
+
+/* Roda Cuida-te e masterclass: enquanto não houver link, o cartão diz "em breve" */
+const emBreve = el => { el.innerHTML = '<span class="passo__breve">Disponível em breve</span>'; };
+if (DADOS.roda) {
+  document.querySelectorAll('[data-roda]').forEach(a => { a.href = DADOS.roda; a.target = '_blank'; a.rel = 'noopener'; });
+} else {
+  document.querySelectorAll('[data-roda-acao]').forEach(emBreve);
+}
+if (DADOS.masterclass) {
+  document.querySelectorAll('[data-masterclass]').forEach(a => { a.href = DADOS.masterclass; a.target = '_blank'; a.rel = 'noopener'; });
+} else {
+  document.querySelectorAll('[data-masterclass-acao]').forEach(emBreve);
+}
+
+/* Header: ganha fundo após 24px */
+const topo = document.getElementById('topo');
+const onScroll = () => topo.classList.toggle('rolado', scrollY > 24);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* Menu mobile */
+const menu = document.getElementById('menu'), abrir = document.getElementById('abrirMenu');
+const setMenu = on => { menu.classList.toggle('aberto', on); abrir.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; };
+abrir.addEventListener('click', () => setMenu(true));
+document.getElementById('fecharMenu').addEventListener('click', () => setMenu(false));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+/* Reveal */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* CTA fixo mobile: aparece depois do hero, some no fecho e no rodapé */
+const cta = document.getElementById('ctaFixo');
+const hero = document.querySelector('.hero');
+const fim = [document.getElementById('fecho'), document.querySelector('.rodape')];
+let passouHero = false, noFim = false;
+const upd = () => cta.classList.toggle('on', passouHero && !noFim);
+new IntersectionObserver(([e]) => { passouHero = !e.isIntersecting; upd(); }).observe(hero);
+const vis = new Set();
+const ioFim = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); noFim = vis.size > 0; upd(); });
+fim.forEach(el => el && ioFim.observe(el));
+</script>
+</body>
+</html>
