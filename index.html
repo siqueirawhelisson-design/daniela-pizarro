@@ -10,32 +10,34 @@
 <title>Daniela Pizarro · Life Coach · Método Cuida-te</title>
 <meta name="description" content="Coaching de autoconhecimento e autocuidado para mulheres, com especial enfoque a partir dos 40. Método Cuida-te: Identidade, Valor, Equilíbrio e Propósito.">
 <link rel="icon" href="assets/img/simbolo.png">
-<!-- Fontes da marca (vêm da paleta oficial): Lora nos títulos, Poppins no texto. Auto-alojar antes de publicar (RGPD). -->
+<!-- Fontes da marca (ficha oficial): Lora nos títulos, Poppins no texto. Auto-alojar antes de publicar no domínio dela (RGPD). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   TOKENS — paleta oficial da Daniela (logo + ficha Pantone)
-   Papéis: creme (claro dominante) · névoa pêssego (claro alternado)
-           petróleo (escuro profundo, botões) · coral (acento: brilho, nunca massa)
-   As 4 cores das dimensões só aparecem como código do método
-   (filetes de 4px, pontos da faixa), nunca como fundo de bloco.
+   IDENTIDADE v2 — a Roda é a marca
+   A v1 vivia de creme + petróleo e escondia as 4 cores da Roda.
+   Aqui a Roda passa a ser o sistema: cada dimensão tem a sua cor,
+   o Método completa a Roda à medida que se lê, e o girassol ganha
+   uma secção inteira (a única cor que aguenta texto petróleo com AA).
+   Nada de enfeites: só tipografia grande, cor chapada, filetes e foto.
    ============================================================ */
 :root{
-  --papel:#FDF7EF;          /* Creme */
-  --nevoa:#F8ECE2;          /* Pêssego muito diluído em creme */
+  --papel:#FDF7EF;          /* Creme (oficial) */
+  --nevoa:#F8ECE2;          /* Pêssego diluído em creme */
   --tinta:#26403F;          /* Petróleo: 10.5:1 sobre creme */
-  --tinta-2:#1E3433;        /* rodapé, um tom abaixo */
+  --tinta-2:#1E3433;
   --texto:#26403F;
   --texto-suave:#5A6B6A;    /* 5.4:1 sobre creme */
-  --acento:#E8643A;         /* Coral: filetes, em, números (3.3:1, só texto grande) */
-  --acento-escuro:#B5441F;  /* Coral escuro: eyebrows e hover do botão, 5.2:1 sobre creme, 5.6:1 com branco */
-  --acento-claro:#F7CDB8;   /* Pêssego: acento sobre petróleo, 7.6:1 */
+  --acento:#E8643A;         /* Coral: só texto grande (3.3:1) e cor de marca */
+  --acento-escuro:#B5441F;  /* 5.2:1 sobre creme, 5.6:1 com branco */
+  --acento-claro:#F7CDB8;   /* Pêssego sobre petróleo: 7.6:1 */
+  --girassol:#F4B63F;       /* fundo da secção "Começa por aqui": petróleo por cima = 6.1:1 */
   --linha:rgba(38,64,63,.16);
   --linha-escura:rgba(255,255,255,.16);
 
-  /* Código das 4 dimensões do Método Cuida-te */
+  /* As 4 dimensões (ordem da Roda no logótipo, no sentido do relógio) */
   --identidade:#E8643A;
   --valor:#F4B63F;
   --equilibrio:#5FA37F;
@@ -44,11 +46,12 @@
   --f-titulo:'Lora', Georgia, serif;
   --f-corpo:'Poppins', system-ui, sans-serif;
 
-  --sec:clamp(76px,10vw,136px);
-  --max:1280px;
+  --sec:clamp(84px,11vw,152px);
+  --max:1320px;
   --pad:clamp(20px,5vw,64px);
-  --gap-col:clamp(40px,6vw,90px);
+  --gap-col:clamp(40px,6vw,96px);
   --ease:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -63,19 +66,18 @@ strong{font-weight:500}
 .saltar{position:absolute;left:-9999px;top:8px;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;z-index:99}
 .saltar:focus{left:8px}
 
-/* ---------- Tipografia ---------- */
+/* ---------- Tipografia: maior e com mais contraste de escala que a v1 ---------- */
 h1,h2,h3{font-family:var(--f-titulo);font-weight:400;color:var(--tinta);text-wrap:balance}
-h1{font-size:clamp(2.6rem,5.6vw,5.2rem);line-height:1.04;letter-spacing:-.02em}
-h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.1;letter-spacing:-.015em;max-width:18ch}
+h2{font-size:clamp(2.2rem,4.6vw,4rem);line-height:1.06;letter-spacing:-.025em;max-width:17ch}
 h3{font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.25;font-weight:500}
 h1 em,h2 em{font-style:italic;color:var(--acento)}
 p{max-width:60ch;text-wrap:pretty}
-.lead{font-size:clamp(1.05rem,1.2vw,1.18rem);color:var(--texto-suave)}
-.eyebrow{display:flex;align-items:flex-start;gap:12px;font:600 .76rem/1.6 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-escuro)}
+.lead{font-size:clamp(1.06rem,1.25vw,1.2rem);color:var(--texto-suave)}
+.eyebrow{display:flex;align-items:flex-start;gap:12px;font:600 .74rem/1.6 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-escuro)}
 .eyebrow::before{content:"";flex:none;width:28px;height:1px;margin-top:.8em;background:currentColor;opacity:.6}
 @media (max-width:520px){.eyebrow{letter-spacing:.14em}}
-.eyebrow + h2,.eyebrow + h1{margin-top:20px}
-h2 + p,h2 + .lead{margin-top:22px}
+.eyebrow + h2,.eyebrow + h1{margin-top:22px}
+h2 + p,h2 + .lead{margin-top:24px}
 p + p{margin-top:16px}
 
 /* ---------- Layout ---------- */
@@ -87,18 +89,18 @@ p + p{margin-top:16px}
 .sec--escura h2 em{color:var(--acento-claro)}
 .sec--escura .eyebrow{color:var(--acento-claro)}
 .sec--escura .lead{color:rgba(255,255,255,.72)}
-.sec-cab{max-width:820px;margin-bottom:clamp(44px,6vw,72px)}
+.sec-cab{max-width:860px;margin-bottom:clamp(48px,6vw,80px)}
 .split{display:grid;grid-template-columns:1.06fr .94fr;gap:var(--gap-col);align-items:center}
 .split--topo{align-items:start}
 @media (max-width:1000px){.split{grid-template-columns:1fr}}
 
 /* ---------- Botões ---------- */
 .btn{position:relative;display:inline-flex;align-items:center;gap:10px;overflow:hidden;isolation:isolate;
-  padding:16px 30px;border-radius:999px;border:1px solid var(--tinta);
+  padding:17px 32px;border-radius:999px;border:1px solid var(--tinta);
   font:500 14px/1.2 var(--f-corpo);letter-spacing:.04em;text-decoration:none;
   background:var(--tinta);color:#fff;transition:color .38s var(--ease),border-color .38s}
-/* varrimento em coral escuro (e não no coral da marca) para o texto branco manter 5.6:1 */
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acento-escuro);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+/* varrimento em coral escuro para o texto branco manter 5.6:1 */
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acento-escuro);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
 .btn:hover{border-color:var(--acento-escuro)}
 .btn:hover::before{transform:scaleX(1)}
 .btn .seta{transition:transform .3s var(--ease)}
@@ -107,130 +109,195 @@ p + p{margin-top:16px}
 .btn--linha:hover{color:#fff}
 .sec--escura .btn{background:#fff;color:var(--tinta);border-color:#fff}
 .sec--escura .btn:hover{color:#fff;border-color:var(--acento-escuro)}
-.link{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:color .3s}
-.link:hover{color:var(--acento-escuro)}
+.link{font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:3px;transition:background-size .45s var(--ease),color .3s}
+.link:hover{color:var(--acento-escuro);background-size:0 1px;background-position:100% 100%}
 .micro{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.86rem;color:var(--texto-suave)}
 .micro::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acento)}
 
-/* ---------- Header fixo ---------- */
-.topo{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+/* ---------- Header: esconde ao descer, volta ao subir ---------- */
+.topo{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s,transform .5s var(--ease)}
+.topo.escondido{transform:translateY(-100%)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px}
 .topo__logo{display:block;flex:none}
 .topo__logo img{height:40px;width:auto;transform-origin:left center;transition:transform .35s var(--ease)}
-.topo__nav{display:flex;gap:28px;list-style:none}
-.topo__nav a{font-size:.86rem;font-weight:400;text-decoration:none;color:var(--texto);transition:color .3s}
-.topo__nav a:hover{color:var(--acento-escuro)}
-.topo.rolado{background:rgba(253,247,239,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linha)}
+.topo__nav{display:flex;gap:30px;list-style:none}
+.topo__nav a{position:relative;font-size:.86rem;font-weight:400;text-decoration:none;color:var(--texto);padding:4px 0}
+.topo__nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--acento-escuro);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.topo__nav a:hover::after,.topo__nav a.ativo::after{transform:scaleX(1);transform-origin:left}
+.topo.rolado{background:rgba(253,247,239,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--linha)}
 .topo.rolado .topo__logo img{transform:scale(.86)}
 .topo__acoes{display:flex;align-items:center;gap:12px}
 .topo .btn{padding:12px 22px;font-size:13px}
 .burger{display:none;width:44px;height:44px;border:1px solid var(--linha);border-radius:50%;background:transparent;cursor:pointer;position:relative}
-.burger span,.burger span::before{position:absolute;left:13px;right:13px;height:1.5px;background:var(--tinta);content:"";transition:transform .3s var(--ease)}
+.burger span,.burger span::before{position:absolute;left:13px;right:13px;height:1.5px;background:var(--tinta);content:""}
 .burger span{top:18px}
 .burger span::before{left:0;right:0;top:6px}
 @media (max-width:1060px){.topo__nav{display:none}.burger{display:block}}
 @media (max-width:620px){.topo .btn{display:none}.topo__logo img{height:34px}}
 
-/* Menu mobile em ecrã cheio, links numerados */
+/* Menu mobile: abre a varrer de cima, links entram um a um */
 .menu{position:fixed;inset:0;z-index:60;background:var(--tinta);color:#fff;padding:96px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;
-  opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
-.menu.aberto{opacity:1;visibility:visible}
+  clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--ease-io),visibility 0s .7s}
+.menu.aberto{clip-path:inset(0);visibility:visible;transition:clip-path .7s var(--ease-io)}
 .menu ol{list-style:none;counter-reset:m}
-.menu li{counter-increment:m;border-top:1px solid var(--linha-escura)}
-.menu li a{display:flex;align-items:baseline;gap:18px;padding:16px 0;font:400 clamp(1.7rem,7vw,2.4rem)/1.2 var(--f-titulo);text-decoration:none}
+.menu li{counter-increment:m;border-top:1px solid var(--linha-escura);overflow:hidden}
+.menu li a{display:flex;align-items:baseline;gap:18px;padding:16px 0;font:400 clamp(1.8rem,7vw,2.6rem)/1.2 var(--f-titulo);text-decoration:none;transform:translateY(100%);transition:transform .7s var(--ease)}
+.menu.aberto li a{transform:none;transition-delay:calc(.25s + var(--k,0) * 60ms)}
 .menu li a::before{content:counter(m,decimal-leading-zero);font:500 .8rem var(--f-corpo);color:var(--acento-claro);letter-spacing:.1em}
 .menu__fechar{position:absolute;top:18px;right:var(--pad);width:44px;height:44px;border:1px solid var(--linha-escura);border-radius:50%;background:transparent;color:#fff;font:300 1.6rem/1 var(--f-corpo);cursor:pointer}
 .menu .btn{background:#fff;color:var(--tinta);border-color:#fff;align-self:flex-start}
 
-/* ---------- Hero ---------- */
-.hero{min-height:min(100svh,940px);display:flex;align-items:center;padding:132px 0 72px;background:var(--papel)}
-.hero .split{grid-template-columns:1.1fr .9fr;align-items:center;width:100%}
-/* ---------- Retrato em arco ---------- */
-.arco{border-radius:999px 999px 8px 8px;overflow:hidden;aspect-ratio:4/5;object-fit:cover;width:100%}
-.hero .lead{margin-top:26px;max-width:40ch}
-.hero__ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:36px}
-.hero__figura{position:relative;max-width:470px;justify-self:end;width:100%}
-.hero__figura .arco{object-position:50% 25%}
-.sobre__foto{max-width:400px;margin-bottom:40px}
-.sobre__foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:8px}
-@media (max-width:1000px){.sobre__foto{max-width:340px}}
+/* ---------- Hero editorial: título enorme a ocupar a largura, foto a cruzar o título ---------- */
+.hero{position:relative;padding:clamp(120px,14vw,168px) 0 clamp(56px,7vw,96px);background:var(--papel)}
+.hero__grelha{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2vw,28px);align-items:end}
+.hero h1{grid-column:1 / 13;grid-row:1;position:relative;z-index:2;font-size:clamp(3.1rem,9.4vw,9.6rem);line-height:.96;letter-spacing:-.035em;max-width:none}
+.hero h1 .l2{display:block;padding-left:clamp(0px,16vw,260px)}
+.hero__figura{grid-column:8 / 13;grid-row:1 / 3;align-self:start;position:relative;z-index:1;margin-top:clamp(140px,15vw,240px)}
+.hero__texto{grid-column:1 / 7;grid-row:2;padding-top:clamp(36px,4vw,56px)}
+.hero .lead{max-width:42ch}
+.hero__ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:34px}
 /* legenda da foto: nome + título, como no post dela */
-.hero__legenda{margin-top:16px;display:flex;justify-content:space-between;gap:12px;font-size:.82rem;color:var(--texto-suave);border-top:1px solid var(--linha);padding-top:12px}
+.hero__legenda{margin-top:14px;display:flex;justify-content:space-between;gap:12px;font-size:.82rem;color:var(--texto-suave);border-top:1px solid var(--linha);padding-top:12px}
 .hero__legenda strong{color:var(--tinta)}
-.factos{display:flex;flex-wrap:wrap;gap:18px 0;margin-top:48px;border-top:1px solid var(--linha);padding-top:22px}
-.factos div{padding:0 24px;border-left:1px solid var(--linha)}
+.factos{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:18px 0;margin-top:52px;border-top:1px solid var(--linha);padding-top:22px}
+.factos div{padding:0 28px;border-left:1px solid var(--linha)}
 .factos div:first-child{padding-left:0;border-left:0}
-.factos strong{display:block;font:400 clamp(1.35rem,2vw,1.7rem)/1.15 var(--f-titulo);color:var(--tinta)}
+.factos strong{display:block;font:400 clamp(1.4rem,2vw,1.75rem)/1.15 var(--f-titulo);color:var(--tinta)}
 .factos span{font-size:.82rem;color:var(--texto-suave)}
-@media (max-width:1000px){.hero .split{grid-template-columns:1fr}.hero__figura{justify-self:start;max-width:400px}}
-@media (max-width:520px){.factos div{padding:0 16px}}
+@media (max-width:1000px){
+  .hero__grelha{grid-template-columns:minmax(0,1fr)}
+  .hero h1{grid-column:1}
+  .hero h1 .l2{padding-left:0}
+  .hero__figura{grid-column:1;grid-row:2;margin-top:40px;max-width:420px;width:100%}
+  .hero__texto{grid-column:1;grid-row:3}
+}
+@media (max-width:520px){.factos{grid-template-columns:1fr 1fr}.factos div{padding:0 16px}.factos div:nth-child(3){padding-left:0;border-left:0}}
+
+/* ---------- Retratos: arco no topo (padrão da marca), revelação por máscara ---------- */
+.arco{border-radius:999px 999px 8px 8px;overflow:hidden;aspect-ratio:4/5}
+.arco img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.mascara{overflow:hidden}
+.js .mascara{clip-path:inset(100% 0 0 0 round 999px 999px 8px 8px);transition:clip-path 1.4s var(--ease-io)}
+.js .mascara img{transform:scale(1.14);transition:transform 1.8s var(--ease)}
+.js .in > .mascara{clip-path:inset(0 0 0 0 round 999px 999px 8px 8px)}
+.js .in > .mascara img{transform:none}
+.mascara--reta{border-radius:6px}
+.js .mascara--reta{clip-path:inset(0 0 100% 0 round 6px)}
+.js .in > .mascara--reta{clip-path:inset(0 0 0 0 round 6px)}
+
+/* ---------- Títulos que sobem palavra a palavra (máscara por palavra) ---------- */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .12em 0;margin:0 -.08em -.12em 0}
+.w > span{display:inline-block}
+.js .tit .w > span{transform:translateY(110%);transition:transform 1s var(--ease);transition-delay:calc(var(--k,0) * 45ms)}
+.js .tit.in .w > span{transform:none}
 
 /* ---------- Faixa corrida: as 4 dimensões, cada ponto na cor da sua ---------- */
-.faixa{background:var(--tinta);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
-.faixa__trilho{display:inline-flex;gap:36px;animation:correr 38s linear infinite;font:italic 400 1.2rem var(--f-titulo)}
-.faixa__trilho span{display:inline-flex;align-items:center;gap:36px}
-.faixa__trilho span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--identidade)}
+.faixa{background:var(--tinta);color:#fff;overflow:hidden;padding:20px 0;white-space:nowrap}
+.faixa__trilho{display:inline-flex;gap:40px;animation:correr 60s linear infinite;font:italic 400 clamp(1.2rem,1.8vw,1.5rem) var(--f-titulo)}
+.faixa__trilho span{display:inline-flex;align-items:center;gap:40px}
+.faixa__trilho span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--identidade)}
 .faixa__trilho span:nth-child(4n+2)::after{background:var(--valor)}
 .faixa__trilho span:nth-child(4n+3)::after{background:var(--equilibrio)}
 .faixa__trilho span:nth-child(4n+4)::after{background:var(--acento-claro)}
 @keyframes correr{to{transform:translateX(-50%)}}
 
-/* ---------- Visão ---------- */
-.citacao{margin-top:36px;padding-left:24px;border-left:2px solid var(--acento);font:italic 400 clamp(1.15rem,1.6vw,1.4rem)/1.5 var(--f-titulo);color:var(--tinta);max-width:34ch}
+/* ---------- Visão: o manifesto acende-se palavra a palavra com o scroll ---------- */
+.manifesto{font:400 clamp(1.9rem,4.4vw,3.9rem)/1.18 var(--f-titulo);letter-spacing:-.02em;color:var(--tinta);max-width:22ch}
+.manifesto .p{transition:opacity .35s linear}
+.js .manifesto .p{opacity:.16}
+.js .manifesto .p.aceso{opacity:1}
+.manifesto em{font-style:italic;color:var(--acento)}
+.visao__corpo{margin-top:clamp(64px,8vw,112px);padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--linha)}
+.visao__corpo h2{font-size:clamp(1.8rem,3.2vw,2.7rem)}
 
-/* ---------- Lista editorial (filetes + numeração) ---------- */
+/* ---------- Para quem é: frases grandes, cada número na cor de uma dimensão ---------- */
+.reconhece{list-style:none;counter-reset:n;border-top:1px solid var(--linha-escura)}
+.reconhece li{counter-increment:n;display:grid;grid-template-columns:clamp(56px,8vw,120px) 1fr;gap:16px;align-items:baseline;padding:clamp(22px,2.6vw,32px) 0;border-bottom:1px solid var(--linha-escura);transition:padding-left .5s var(--ease)}
+.reconhece li::before{content:counter(n,decimal-leading-zero);font:italic 400 clamp(1.1rem,1.6vw,1.4rem)/1 var(--f-titulo);color:var(--c,var(--acento-claro))}
+.reconhece li:nth-child(4n+1){--c:#F28A63}   /* coral clareado para 5:1 sobre petróleo */
+.reconhece li:nth-child(4n+2){--c:var(--valor)}
+.reconhece li:nth-child(4n+3){--c:#8CC5A5}   /* salva clareado para 6:1 sobre petróleo */
+.reconhece li:nth-child(4n+4){--c:var(--acento-claro)}
+.reconhece p{font:400 clamp(1.25rem,2.3vw,2rem)/1.3 var(--f-titulo);color:#fff;max-width:36ch}
+@media (hover:hover){.reconhece li:hover{padding-left:12px}}
+.nota-fim{margin-top:48px;font:italic 400 clamp(1.2rem,1.8vw,1.5rem)/1.5 var(--f-titulo);color:var(--acento-claro)}
+
+/* ---------- Método: a Roda fica presa ao lado e completa-se dimensão a dimensão ---------- */
+.metodo{display:grid;grid-template-columns:.85fr 1.15fr;gap:var(--gap-col);align-items:start}
+.metodo__roda{position:sticky;top:max(110px,14vh);display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.roda-svg{width:min(100%,380px);height:auto;overflow:visible}
+.roda-svg .q{fill:var(--c);stroke:var(--nevoa);stroke-width:5;opacity:.14;transform-origin:100px 100px;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.roda-svg .q.on{opacity:1}
+.roda-svg .q.atual{transform:scale(1.045)}
+.roda-legenda{display:flex;align-items:baseline;gap:16px}
+.roda-legenda__n{font:500 .8rem var(--f-corpo);letter-spacing:.14em;color:var(--texto-suave)}
+.roda-legenda__nome{font:italic 400 clamp(1.6rem,2.6vw,2.2rem)/1 var(--f-titulo);color:var(--tinta);transition:opacity .3s}
+.dim{padding:clamp(48px,7vh,88px) 0;border-top:1px solid var(--linha);min-height:min(62vh,640px);display:flex;flex-direction:column;justify-content:center}
+.dim:last-child{border-bottom:1px solid var(--linha)}
+.dim__cab{display:flex;align-items:center;gap:16px}
+.dim__mini{display:none;width:52px;height:52px;flex:none}
+.dim__num{font:italic 400 1.1rem var(--f-titulo);color:var(--texto-suave)}
+.dim h3{font-size:clamp(2.6rem,5.4vw,4.8rem);line-height:1;letter-spacing:-.03em;font-weight:400;margin-top:10px}
+.dim h3::after{content:"";display:block;width:56px;height:4px;margin-top:22px;background:var(--c)}
+.dim__foco{margin-top:22px;font:600 .72rem/1.5 var(--f-corpo);letter-spacing:.16em;text-transform:uppercase;color:var(--texto-suave)}
+.dim__frase{margin-top:12px;font-size:1.08rem}
+.dim__pergunta{margin-top:20px;font:italic 400 clamp(1.25rem,1.9vw,1.55rem)/1.4 var(--f-titulo);color:var(--tinta);max-width:30ch}
+.dim__temas{margin-top:26px;padding-top:18px;border-top:1px solid var(--linha);font-size:.88rem;line-height:1.65;color:var(--texto-suave)}
+.dim__temas b{display:block;font-weight:500;color:var(--tinta);margin-bottom:4px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:900px){
+  .metodo{grid-template-columns:1fr}
+  .metodo__roda{display:none}
+  .dim{min-height:0}
+  .dim__mini{display:block}
+  .dim__mini .q{stroke:var(--nevoa)}
+}
+
+.como{margin-top:clamp(72px,9vw,120px)}
 .lista{list-style:none;border-top:1px solid var(--linha);counter-reset:n}
 .lista li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid var(--linha);counter-increment:n}
 .lista li::before{content:counter(n,decimal-leading-zero);font:italic 400 1.4rem/1.2 var(--f-titulo);color:var(--acento)}
 .lista h3{font-size:clamp(1.15rem,1.6vw,1.35rem)}
 .lista h3 + p{margin-top:6px;color:var(--texto-suave)}
-.sec--escura .lista,.sec--escura .lista li{border-color:var(--linha-escura)}
-.sec--escura .lista li::before{color:var(--acento-claro)}
-.sec--escura .lista p{font-size:clamp(1rem,1.3vw,1.12rem);color:rgba(255,255,255,.86)}
-.lista--2col{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap-col);border-top:0}
-.lista--2col li{border-top:1px solid var(--linha-escura)}
-@media (max-width:860px){.lista--2col{grid-template-columns:1fr}.lista--2col li + li{border-top:0}}
-.nota-fim{margin-top:40px;font:italic 400 1.15rem/1.5 var(--f-titulo);color:var(--acento-claro)}
+.roda-cta{margin-top:clamp(56px,7vw,88px);display:grid;grid-template-columns:auto 1fr auto;gap:24px 40px;align-items:center;padding:clamp(28px,3vw,40px);background:var(--papel);border-radius:6px}
+.roda-cta img{width:72px;height:72px}
+.roda-cta h3{font-size:clamp(1.3rem,2vw,1.6rem)}
+.roda-cta p{margin-top:6px;color:var(--texto-suave)}
+@media (max-width:860px){.roda-cta{grid-template-columns:1fr}.roda-cta img{width:56px;height:56px}}
 
-/* ---------- Método: 4 dimensões ---------- */
-.dims{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,3vw,44px)}
-.dim{border-top:4px solid var(--c);padding-top:26px;display:flex;flex-direction:column}
-.dim__num{font:italic 400 1rem var(--f-titulo);color:var(--texto-suave)}
-.dim h3{margin-top:6px}
-.dim__foco{margin-top:6px;font:600 .7rem/1.5 var(--f-corpo);letter-spacing:.16em;text-transform:uppercase;color:var(--texto-suave)}
-.dim__frase{margin-top:16px}
-.dim__pergunta{margin-top:18px;font:italic 400 1.12rem/1.45 var(--f-titulo);color:var(--tinta)}
-.dim__temas{margin-top:auto;padding-top:22px;font-size:.85rem;line-height:1.6;color:var(--texto-suave)}
-.dim__temas::before{content:"";display:block;border-top:1px solid var(--linha);margin-bottom:16px}
-.dim__temas b{display:block;font-weight:500;color:var(--tinta);margin-bottom:4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-@media (max-width:1100px){.dims{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.dims{grid-template-columns:1fr}}
+/* ---------- Sobre: retrato grande à esquerda, percurso em linha do tempo ---------- */
+.sobre{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--gap-col);align-items:start}
+.sobre__foto{position:sticky;top:110px}
+.sobre__foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.sobre__foto figcaption{margin-top:12px;font-size:.8rem;color:var(--texto-suave)}
+@media (max-width:1000px){.sobre{grid-template-columns:1fr}.sobre__foto{position:static;max-width:380px}}
+.linha-tempo{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--linha);position:relative}
+.linha-tempo::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--acento);transform:scaleX(var(--prog,0));transform-origin:left;transition:transform 1.6s var(--ease-io)}
+.linha-tempo.in{--prog:1}
+.linha-tempo li{padding:26px 20px 0 0;position:relative}
+.linha-tempo li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--papel);border:1px solid var(--acento)}
+.linha-tempo strong{display:block;font:400 clamp(2.4rem,4.4vw,3.8rem)/1 var(--f-titulo);letter-spacing:-.03em;color:var(--acento)}
+.linha-tempo small{display:block;margin-top:4px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave)}
+.linha-tempo p{margin-top:12px;font-size:.92rem;line-height:1.55}
+@media (max-width:760px){.linha-tempo{grid-template-columns:1fr 1fr;row-gap:36px}}
+.credenciais{margin-top:clamp(48px,6vw,72px)}
+.credenciais h3{font:600 .74rem/1.6 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-escuro)}
+.credenciais ul{list-style:none;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.credenciais li{padding:12px 0 12px 22px;position:relative;border-bottom:1px solid var(--linha);font-size:.94rem}
+.credenciais li::before{content:"";position:absolute;left:0;top:1.35em;width:10px;height:1px;background:var(--acento)}
+@media (max-width:620px){.credenciais ul{grid-template-columns:1fr}}
 
-.como{margin-top:clamp(64px,8vw,104px)}
-.como .lista{margin-top:28px}
-.roda{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center;padding-top:36px;border-top:1px solid var(--linha)}
-.roda h3{font-size:clamp(1.3rem,2vw,1.6rem)}
-.roda p{margin-top:8px;color:var(--texto-suave)}
-@media (max-width:860px){.roda{grid-template-columns:1fr}}
-
-/* ---------- Sobre ---------- */
-.percurso{list-style:none;border-top:1px solid var(--linha)}
-.percurso li{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--linha)}
-.percurso strong{font:400 clamp(2rem,3.4vw,2.8rem)/1 var(--f-titulo);color:var(--acento)}
-.percurso small{display:block;font-size:.78rem;color:var(--texto-suave);letter-spacing:.06em}
-.credenciais{margin-top:40px}
-.credenciais h3{font:600 .76rem/1.6 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-escuro)}
-.credenciais ul{list-style:none;margin-top:14px}
-.credenciais li{padding:10px 0 10px 22px;position:relative;border-bottom:1px solid var(--linha);font-size:.94rem}
-.credenciais li::before{content:"";position:absolute;left:0;top:1.25em;width:10px;height:1px;background:var(--acento)}
-@media (max-width:520px){.percurso li{grid-template-columns:76px 1fr}}
-
-/* ---------- Serviços ---------- */
+/* ---------- Serviços: linhas largas; ao passar, a cor da linha varre por baixo ---------- */
 .servicos{border-top:1px solid var(--linha)}
-.serv{display:grid;grid-template-columns:72px .9fr 1.1fr;gap:20px clamp(24px,4vw,64px);padding:clamp(32px,4vw,44px) 0;border-bottom:1px solid var(--linha)}
-.serv__letra{font:italic 400 2rem/1 var(--f-titulo);color:var(--acento)}
-.serv__tag{display:inline-block;margin-top:12px;font-size:.78rem;font-weight:500;letter-spacing:.06em;color:var(--texto-suave);border:1px solid var(--linha);border-radius:999px;padding:4px 14px}
-.serv__corpo p{color:var(--texto)}
+.serv{position:relative;isolation:isolate;display:grid;grid-template-columns:clamp(56px,7vw,96px) .9fr 1.1fr;gap:20px clamp(24px,4vw,64px);padding:clamp(36px,4vw,52px) clamp(0px,1.5vw,20px);border-bottom:1px solid var(--linha)}
+.serv::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--papel);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+@media (hover:hover){.serv:hover::before{transform:scaleY(1)}}
+.serv__letra{font:italic 400 clamp(2.4rem,3.6vw,3.2rem)/1 var(--f-titulo);color:var(--c)}
+.serv:nth-child(1){--c:var(--identidade)}
+.serv:nth-child(2){--c:#C98A12}  /* girassol escurecido: 3:1, só letra grande */
+.serv:nth-child(3){--c:var(--equilibrio)}
+.serv:nth-child(4){--c:var(--proposito)}
+.serv h3{font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:400}
+.serv__tag{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:500;letter-spacing:.06em;color:var(--texto-suave);border:1px solid var(--linha);border-radius:999px;padding:4px 14px}
 .serv__corpo ul{list-style:none;margin-top:14px}
 .serv__corpo li{padding:8px 0 8px 22px;position:relative;font-size:.94rem;color:var(--texto-suave)}
 .serv__corpo li b{font-weight:500;color:var(--tinta)}
@@ -238,30 +305,41 @@ p + p{margin-top:16px}
 .serv__corpo .link{display:inline-block;margin-top:20px;font-size:.92rem}
 @media (max-width:900px){.serv{grid-template-columns:52px 1fr}.serv__corpo{grid-column:2}}
 
-/* ---------- Começa sem pagar ---------- */
+/* ---------- Começa por aqui: a secção girassol (a única cor chapada grande) ---------- */
+.sec--girassol{background:var(--girassol);color:var(--tinta)}
+.sec--girassol .eyebrow{color:var(--tinta)}
+.sec--girassol h2 em{color:var(--tinta)}
+.sec--girassol .lead{color:var(--tinta)}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,48px);counter-reset:p}
-.passo{border-top:1px solid var(--linha);padding-top:26px;counter-increment:p;display:flex;flex-direction:column}
-.passo::before{content:"Passo " counter(p);font:600 .72rem/1.6 var(--f-corpo);letter-spacing:.18em;text-transform:uppercase;color:var(--acento-escuro)}
-.passo h3{margin-top:12px}
-.passo p{margin-top:12px;color:var(--texto-suave)}
-.passo__acao{margin-top:auto;padding-top:26px}
-.passo__breve{display:inline-block;font-size:.86rem;font-weight:500;color:var(--texto-suave);border-bottom:1px dashed var(--linha);padding-bottom:2px}
+.passo{border-top:1px solid rgba(38,64,63,.35);padding-top:26px;counter-increment:p;display:flex;flex-direction:column}
+.passo::before{content:counter(p);font:italic 400 clamp(3.4rem,5vw,4.6rem)/1 var(--f-titulo);letter-spacing:-.03em;color:var(--tinta)}
+.passo h3{margin-top:18px}
+.passo p{margin-top:12px}
+.passo__acao{margin-top:auto;padding-top:28px}
+.passo__breve{display:inline-block;font-size:.86rem;font-weight:500;border-bottom:1px dashed rgba(38,64,63,.5);padding-bottom:2px}
+.sec--girassol .btn--linha:hover{border-color:var(--tinta)}
+.sec--girassol .btn--linha::before,.sec--girassol .btn::before{background:var(--tinta-2)}
 @media (max-width:900px){.passos{grid-template-columns:1fr}}
 
-/* ---------- FAQ ---------- */
+/* ---------- FAQ: respostas abrem com altura animada ---------- */
 .faq{max-width:860px;border-top:1px solid var(--linha)}
 .faq details{border-bottom:1px solid var(--linha)}
-.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;list-style:none;font:400 clamp(1.1rem,1.6vw,1.32rem)/1.35 var(--f-titulo);color:var(--tinta)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;cursor:pointer;list-style:none;font:400 clamp(1.15rem,1.7vw,1.4rem)/1.35 var(--f-titulo);color:var(--tinta);transition:color .3s}
+.faq summary:hover{color:var(--acento-escuro)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--linha);border-radius:50%;font:300 1.3rem/1 var(--f-corpo);transition:transform .35s var(--ease),background .35s,color .35s}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--linha);border-radius:50%;font:300 1.3rem/1 var(--f-corpo);transition:transform .45s var(--ease),background .35s,color .35s}
 .faq details[open] summary::after{transform:rotate(45deg);background:var(--tinta);color:#fff}
-.faq details p{padding:0 0 24px;color:var(--texto-suave)}
+.faq__r{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.faq details[open] .faq__r{grid-template-rows:1fr}
+.faq__r > div{overflow:hidden}
+.faq__r p{padding:0 0 26px;color:var(--texto-suave)}
 
 /* ---------- CTA final + rodapé ---------- */
-.fecho h2{max-width:20ch}
-.fecho .lead{max-width:46ch}
-.fecho .btn{margin-top:36px}
-.rodape{background:var(--tinta-2);color:rgba(255,255,255,.66);padding:64px 0 32px;font-size:.9rem}
+.fecho{text-align:left}
+.fecho h2{font-size:clamp(2.4rem,6vw,5.6rem);max-width:16ch;line-height:1.02}
+.fecho .lead{max-width:46ch;margin-top:32px}
+.fecho .btn{margin-top:40px}
+.rodape{background:var(--tinta-2);color:rgba(255,255,255,.66);padding:72px 0 32px;font-size:.9rem}
 .rodape a{color:#fff;text-decoration:none}
 .rodape a:hover{text-decoration:underline;text-underline-offset:3px}
 .rodape__grelha{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
@@ -281,12 +359,13 @@ p + p{margin-top:16px}
 .cta-fixo.on{transform:none}
 @media (max-width:860px){.cta-fixo{display:flex}}
 
-/* ---------- Reveal ---------- */
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+/* ---------- Reveal genérico (texto corrido) ---------- */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
+  .js .rv,.js .tit .w > span,.js .mascara,.js .mascara img{opacity:1;transform:none;clip-path:none}
+  .js .manifesto .p{opacity:1}
 }
 </style>
 </head>
@@ -313,11 +392,11 @@ p + p{margin-top:16px}
 <nav class="menu" id="menu" aria-label="Menu">
   <button class="menu__fechar" id="fecharMenu" aria-label="Fechar menu">×</button>
   <ol>
-    <li><a href="#visao">Visão</a></li>
-    <li><a href="#metodo">Método Cuida-te</a></li>
-    <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#servicos">Como posso ajudar</a></li>
-    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#visao" style="--k:0">Visão</a></li>
+    <li><a href="#metodo" style="--k:1">Método Cuida-te</a></li>
+    <li><a href="#sobre" style="--k:2">Sobre</a></li>
+    <li><a href="#servicos" style="--k:3">Como posso ajudar</a></li>
+    <li><a href="#contacto" style="--k:4">Contacto</a></li>
   </ol>
   <a class="btn" data-wa="menu" href="#">Marcar conversa gratuita <span class="seta">→</span></a>
 </nav>
@@ -325,26 +404,26 @@ p + p{margin-top:16px}
 <main id="conteudo">
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow rv">Coaching · Autoconhecimento · Autocuidado</p>
-        <!-- Frase de marca: a Daniela pede que leve sempre ponto final (exceção à regra dos títulos) -->
-        <h1 class="rv" style="--i:1">Cuidar de ti não é luxo. É <em>estratégia.</em></h1>
-        <p class="lead rv" style="--i:2">Acompanho mulheres que querem conhecer-se melhor, reconhecer o seu valor, cuidar de si e construir uma vida mais equilibrada e alinhada com aquilo que desejam.</p>
-        <div class="hero__ctas rv" style="--i:3">
+    <div class="wrap hero__grelha">
+      <!-- Frase de marca: a Daniela pede que leve sempre ponto final (exceção à regra dos títulos) -->
+      <h1 class="tit">Cuidar de ti não é luxo. <span class="l2">É <em>estratégia.</em></span></h1>
+      <figure class="hero__figura">
+        <div class="arco mascara"><img src="assets/img/daniela-retrato.webp" alt="Daniela Pizarro, de blazer preto, sobre fundo claro, a sorrir para a câmara" width="1122" height="1402"></div>
+        <figcaption class="hero__legenda rv" style="--i:4"><strong>Daniela Pizarro</strong><span>Life Coach e SelfCare Coach</span></figcaption>
+      </figure>
+      <div class="hero__texto">
+        <p class="eyebrow rv" style="--i:2">Coaching · Autoconhecimento · Autocuidado</p>
+        <p class="lead rv" style="--i:3;margin-top:20px">Acompanho mulheres que querem conhecer-se melhor, reconhecer o seu valor, cuidar de si e construir uma vida mais equilibrada e alinhada com aquilo que desejam.</p>
+        <div class="hero__ctas rv" style="--i:4">
           <a class="btn" data-roda href="#comecar">Faz a tua avaliação gratuita <span class="seta">→</span></a>
           <a class="link" href="#metodo">Conhece o Método Cuida-te ↓</a>
         </div>
-        <div class="factos rv" style="--i:4">
+        <div class="factos rv" style="--i:5">
           <div><strong>Desde 2019</strong><span>em coaching e desenvolvimento pessoal</span></div>
           <div><strong>4 dimensões</strong><span>no Método Cuida-te</span></div>
           <div><strong>Online</strong><span>ou presencial</span></div>
         </div>
       </div>
-      <figure class="hero__figura rv" style="--i:2">
-        <img class="arco" src="assets/img/daniela-retrato.webp" alt="Daniela Pizarro, de blazer preto, sobre fundo claro, a sorrir para a câmara" width="1122" height="1402">
-        <figcaption class="hero__legenda"><strong>Daniela Pizarro</strong><span>Life Coach e SelfCare Coach</span></figcaption>
-      </figure>
     </div>
   </section>
 
@@ -357,17 +436,17 @@ p + p{margin-top:16px}
 
   <!-- VISÃO -->
   <section class="sec" id="visao">
-    <div class="wrap split split--topo">
-      <div>
-        <p class="eyebrow rv">01 · A minha visão</p>
-        <h2 class="rv">Não acredito em fórmulas <em>universais</em></h2>
-        <blockquote class="citacao rv">Cuidar de ti não é uma recompensa, uma obrigação ou algo para quando sobra tempo. É uma escolha consciente e uma estratégia para viver melhor.</blockquote>
-      </div>
-      <div>
-        <p class="lead rv">Acredito que o desenvolvimento pessoal começa quando decidimos olhar para nós próprias com mais consciência.</p>
-        <p class="rv">Conhecer quem somos, reconhecer o nosso valor, compreender as nossas necessidades e aprender a cuidar de nós são partes de uma vida mais equilibrada e com significado.</p>
-        <p class="rv">Cada mulher tem uma história, um contexto, necessidades e objetivos diferentes. Por isso o acompanhamento é individualizado, respeita o teu momento de vida e ajuda-te a encontrar as tuas próprias respostas.</p>
-        <p class="rv">O meu trabalho integra coaching, reflexão, autoconhecimento e desenvolvimento pessoal, para transformar consciência em escolhas e escolhas em ação.</p>
+    <div class="wrap">
+      <p class="eyebrow rv">A minha visão</p>
+      <blockquote class="manifesto" id="manifesto" style="margin-top:28px">Cuidar de ti não é uma recompensa, uma obrigação ou algo para quando sobra tempo. É uma <em>escolha consciente</em> e uma <em>estratégia para viver melhor.</em></blockquote>
+      <div class="visao__corpo split split--topo">
+        <h2 class="tit">Não acredito em fórmulas <em>universais</em></h2>
+        <div>
+          <p class="lead rv">Acredito que o desenvolvimento pessoal começa quando decidimos olhar para nós próprias com mais consciência.</p>
+          <p class="rv">Conhecer quem somos, reconhecer o nosso valor, compreender as nossas necessidades e aprender a cuidar de nós são partes de uma vida mais equilibrada e com significado.</p>
+          <p class="rv">Cada mulher tem uma história, um contexto, necessidades e objetivos diferentes. Por isso o acompanhamento é individualizado, respeita o teu momento de vida e ajuda-te a encontrar as tuas próprias respostas.</p>
+          <p class="rv">O meu trabalho integra coaching, reflexão, autoconhecimento e desenvolvimento pessoal, para transformar consciência em escolhas e escolhas em ação.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -376,16 +455,16 @@ p + p{margin-top:16px}
   <section class="sec sec--escura" id="para-quem">
     <div class="wrap">
       <div class="sec-cab">
-        <p class="eyebrow rv">02 · Para quem é</p>
-        <h2 class="rv">Para mulheres que decidiram <em>investir em si</em></h2>
+        <p class="eyebrow rv">Para quem é</p>
+        <h2 class="tit">Para mulheres que decidiram <em>investir em si</em></h2>
       </div>
-      <ol class="lista lista--2col">
+      <ol class="reconhece">
         <li class="rv"><p>Queres conhecer-te melhor e perceber quem és nesta fase da tua vida.</p></li>
-        <li class="rv" style="--i:1"><p>Queres recuperar a confiança e fortalecer a tua autoestima.</p></li>
-        <li class="rv" style="--i:2"><p>Queres cuidar do teu bem-estar físico, emocional e mental de forma sustentável.</p></li>
-        <li class="rv" style="--i:3"><p>Queres construir uma nova relação contigo própria.</p></li>
-        <li class="rv" style="--i:4"><p>Passaste os 40 e vês esta fase como a oportunidade de redefinir prioridades e começar um novo capítulo.</p></li>
-        <li class="rv" style="--i:5"><p>Sentes que está na altura de fazer escolhas mais alinhadas com aquilo que desejas para a tua vida.</p></li>
+        <li class="rv"><p>Queres recuperar a confiança e fortalecer a tua autoestima.</p></li>
+        <li class="rv"><p>Queres cuidar do teu bem-estar físico, emocional e mental de forma sustentável.</p></li>
+        <li class="rv"><p>Queres construir uma nova relação contigo própria.</p></li>
+        <li class="rv"><p>Passaste os 40 e vês esta fase como a oportunidade de redefinir prioridades e começar um novo capítulo.</p></li>
+        <li class="rv"><p>Sentes que está na altura de fazer escolhas mais alinhadas com aquilo que desejas para a tua vida.</p></li>
       </ol>
       <p class="nota-fim rv">Não precisas de ter tudo resolvido para começar.</p>
     </div>
@@ -395,44 +474,57 @@ p + p{margin-top:16px}
   <section class="sec sec--nevoa" id="metodo">
     <div class="wrap">
       <div class="sec-cab">
-        <p class="eyebrow rv">03 · Método Cuida-te</p>
-        <h2 class="rv">Quatro dimensões para <em>voltares a ti</em></h2>
+        <p class="eyebrow rv">Método Cuida-te</p>
+        <h2 class="tit">Quatro dimensões para <em>voltares a ti</em></h2>
         <p class="lead rv">O Método Cuida-te integra autoconhecimento e autocuidado para te ajudar a conheceres-te melhor, reconheceres o teu valor, encontrares equilíbrio e construíres uma vida alinhada com o que desejas.</p>
       </div>
 
-      <div class="dims">
-        <article class="dim rv" style="--c:var(--identidade)">
-          <span class="dim__num">01</span>
-          <h3>Identidade</h3>
-          <span class="dim__foco">Autoconhecimento e consciência</span>
-          <p class="dim__frase">Conhecer-me para compreender quem sou.</p>
-          <p class="dim__pergunta">Quem sou eu nesta fase da minha vida?</p>
-          <p class="dim__temas"><b>Temas</b>História pessoal, valores e crenças, emoções e necessidades, papéis ao longo da vida, padrões pessoais.</p>
-        </article>
-        <article class="dim rv" style="--c:var(--valor);--i:1">
-          <span class="dim__num">02</span>
-          <h3>Valor</h3>
-          <span class="dim__foco">Autoestima e valorização pessoal</span>
-          <p class="dim__frase">Reconhecer-me para assumir o meu valor.</p>
-          <p class="dim__pergunta">Que valor reconheço em mim e que lugar ocupo na minha própria vida?</p>
-          <p class="dim__temas"><b>Temas</b>Autoestima e autoaceitação, autoconfiança, merecimento, limites pessoais, relações e comunicação, voz própria.</p>
-        </article>
-        <article class="dim rv" style="--c:var(--equilibrio);--i:2">
-          <span class="dim__num">03</span>
-          <h3>Equilíbrio</h3>
-          <span class="dim__foco">Autocuidado e bem-estar integral</span>
-          <p class="dim__frase">Cuidar de mim para viver melhor.</p>
-          <p class="dim__pergunta">O que preciso de mudar para cuidar melhor de mim?</p>
-          <p class="dim__temas"><b>Temas</b>Autocuidado físico, emocional e mental, alimentação e movimento, descanso e sono, gestão do stress, energia e vitalidade, hábitos sustentáveis, com inspiração na medicina de estilo de vida.</p>
-        </article>
-        <article class="dim rv" style="--c:var(--proposito);--i:3">
-          <span class="dim__num">04</span>
-          <h3>Propósito</h3>
-          <span class="dim__foco">Direção, escolhas e transformação</span>
-          <p class="dim__frase">Escolher-me para construir o que quero viver.</p>
-          <p class="dim__pergunta">Que vida quero construir a partir de agora?</p>
-          <p class="dim__temas"><b>Temas</b>Significado, visão de futuro, objetivos e prioridades, tomada de decisão, mudança e novos projetos, planeamento e ação.</p>
-        </article>
+      <div class="metodo">
+        <div class="metodo__roda" aria-hidden="true">
+          <!-- A Roda do logótipo, desenhada em SVG: cada quadrante acende quando a sua dimensão passa no ecrã -->
+          <svg class="roda-svg" id="roda" viewBox="0 0 200 200">
+            <g><path class="q" data-q="0" style="--c:var(--identidade)" d="M100 4A96 96 0 0 1 196 100H132A32 32 0 0 0 100 68Z"/></g>
+            <g transform="rotate(90 100 100)"><path class="q" data-q="1" style="--c:var(--valor)" d="M100 4A96 96 0 0 1 196 100H132A32 32 0 0 0 100 68Z"/></g>
+            <g transform="rotate(180 100 100)"><path class="q" data-q="2" style="--c:var(--equilibrio)" d="M100 4A96 96 0 0 1 196 100H132A32 32 0 0 0 100 68Z"/></g>
+            <g transform="rotate(270 100 100)"><path class="q" data-q="3" style="--c:var(--proposito)" d="M100 4A96 96 0 0 1 196 100H132A32 32 0 0 0 100 68Z"/></g>
+          </svg>
+          <div class="roda-legenda"><span class="roda-legenda__n" id="rodaN">01 / 04</span><span class="roda-legenda__nome" id="rodaNome">Identidade</span></div>
+        </div>
+
+        <div class="dims">
+          <article class="dim" data-dim="0" style="--c:var(--identidade)">
+            <div class="dim__cab"><span class="dim__num">01</span></div>
+            <h3>Identidade</h3>
+            <span class="dim__foco">Autoconhecimento e consciência</span>
+            <p class="dim__frase">Conhecer-me para compreender quem sou.</p>
+            <p class="dim__pergunta">Quem sou eu nesta fase da minha vida?</p>
+            <p class="dim__temas"><b>Temas</b>História pessoal, valores e crenças, emoções e necessidades, papéis ao longo da vida, padrões pessoais.</p>
+          </article>
+          <article class="dim" data-dim="1" style="--c:var(--valor)">
+            <div class="dim__cab"><span class="dim__num">02</span></div>
+            <h3>Valor</h3>
+            <span class="dim__foco">Autoestima e valorização pessoal</span>
+            <p class="dim__frase">Reconhecer-me para assumir o meu valor.</p>
+            <p class="dim__pergunta">Que valor reconheço em mim e que lugar ocupo na minha própria vida?</p>
+            <p class="dim__temas"><b>Temas</b>Autoestima e autoaceitação, autoconfiança, merecimento, limites pessoais, relações e comunicação, voz própria.</p>
+          </article>
+          <article class="dim" data-dim="2" style="--c:var(--equilibrio)">
+            <div class="dim__cab"><span class="dim__num">03</span></div>
+            <h3>Equilíbrio</h3>
+            <span class="dim__foco">Autocuidado e bem-estar integral</span>
+            <p class="dim__frase">Cuidar de mim para viver melhor.</p>
+            <p class="dim__pergunta">O que preciso de mudar para cuidar melhor de mim?</p>
+            <p class="dim__temas"><b>Temas</b>Autocuidado físico, emocional e mental, alimentação e movimento, descanso e sono, gestão do stress, energia e vitalidade, hábitos sustentáveis, com inspiração na medicina de estilo de vida.</p>
+          </article>
+          <article class="dim" data-dim="3" style="--c:var(--proposito)">
+            <div class="dim__cab"><span class="dim__num">04</span></div>
+            <h3>Propósito</h3>
+            <span class="dim__foco">Direção, escolhas e transformação</span>
+            <p class="dim__frase">Escolher-me para construir o que quero viver.</p>
+            <p class="dim__pergunta">Que vida quero construir a partir de agora?</p>
+            <p class="dim__temas"><b>Temas</b>Significado, visão de futuro, objetivos e prioridades, tomada de decisão, mudança e novos projetos, planeamento e ação.</p>
+          </article>
+        </div>
       </div>
 
       <div class="como split split--topo">
@@ -447,7 +539,8 @@ p + p{margin-top:16px}
         </ol>
       </div>
 
-      <div class="roda rv">
+      <div class="roda-cta rv">
+        <img src="assets/img/simbolo.png" alt="" width="72" height="72">
         <div>
           <h3>Roda Cuida-te</h3>
           <p>Uma ferramenta de reflexão e diagnóstico que mostra onde estás em cada uma das quatro dimensões.</p>
@@ -459,31 +552,36 @@ p + p{margin-top:16px}
 
   <!-- SOBRE -->
   <section class="sec" id="sobre">
-    <div class="wrap split split--topo">
-      <div>
-        <p class="eyebrow rv">04 · Quem é a Daniela</p>
-        <h2 class="rv">Conhece bem os bastidores <em>da decisão</em></h2>
-        <p class="lead rv">Daniela Pizarro é Life Coach e SelfCare Coach e trabalha em coaching e desenvolvimento pessoal desde 2019.</p>
-        <p class="rv">Antes do coaching construiu um percurso diversificado em consultoria, marketing, coordenação e gestão de projetos, eventos e desenvolvimento de pessoas. Começou numa grande empresa nacional e viveu quatro anos de experiência profissional internacional em São Paulo.</p>
-        <p class="rv">Aos 35 anos o corpo deu o primeiro sinal de que algo precisava de mudar mas, como a maioria de nós, ignorou os sinais e continuou. Foi mãe aos 43 e, aos 45, quando o corpo e a mente lhe pediram novamente uma mudança, deixou um emprego fixo que já não lhe trazia alegria nem propósito e decidiu empreender.</p>
-        <p class="rv">Desde então investe em autoconhecimento e formação, e esse caminho aprofundou o seu interesse pelo comportamento humano, pela inteligência emocional e pelo bem-estar integral. É a criadora do Método Cuida-te.</p>
-      </div>
-      <div>
-        <figure class="sobre__foto rv"><img src="assets/img/daniela.webp" alt="Daniela Pizarro, de blazer preto e colar, sobre fundo cinzento" width="1100" height="1077" loading="lazy"></figure>
-        <ol class="percurso">
-          <li class="rv"><strong>4</strong><p>anos de experiência profissional internacional em São Paulo</p></li>
-          <li class="rv" style="--i:1"><strong>35</strong><p>o corpo deu o primeiro sinal de que algo precisava de mudar</p></li>
-          <li class="rv" style="--i:2"><strong>43</strong><p>foi mãe</p></li>
-          <li class="rv" style="--i:3"><strong>45</strong><p>deixou o emprego fixo e decidiu empreender</p></li>
-        </ol>
-        <div class="credenciais rv">
-          <h3>Formação</h3>
-          <ul>
-            <li>Certificada em Life, Professional &amp; Leader Coaching</li>
-            <li>Facilitadora certificada Points of You®, com workshops regulares</li>
-            <li>Facilitadora certificada Unfolding Your Life Vision</li>
-            <li>Trabalho inspirado nos princípios da medicina de estilo de vida</li>
-          </ul>
+    <div class="wrap">
+      <div class="sobre">
+        <figure class="sobre__foto">
+          <div class="mascara mascara--reta"><img src="assets/img/daniela.webp" alt="Daniela Pizarro, de blazer preto e colar, sobre fundo cinzento" width="1100" height="1077" loading="lazy"></div>
+          <figcaption>Daniela Pizarro, criadora do Método Cuida-te</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow rv">Quem é a Daniela</p>
+          <h2 class="tit">Conhece bem os bastidores <em>da decisão</em></h2>
+          <p class="lead rv">Daniela Pizarro é Life Coach e SelfCare Coach e trabalha em coaching e desenvolvimento pessoal desde 2019.</p>
+          <p class="rv">Antes do coaching construiu um percurso diversificado em consultoria, marketing, coordenação e gestão de projetos, eventos e desenvolvimento de pessoas. Começou numa grande empresa nacional e viveu quatro anos de experiência profissional internacional em São Paulo.</p>
+          <p class="rv">Aos 35 anos o corpo deu o primeiro sinal de que algo precisava de mudar mas, como a maioria de nós, ignorou os sinais e continuou. Foi mãe aos 43 e, aos 45, quando o corpo e a mente lhe pediram novamente uma mudança, deixou um emprego fixo que já não lhe trazia alegria nem propósito e decidiu empreender.</p>
+          <p class="rv">Desde então investe em autoconhecimento e formação, e esse caminho aprofundou o seu interesse pelo comportamento humano, pela inteligência emocional e pelo bem-estar integral. É a criadora do Método Cuida-te.</p>
+
+          <ol class="linha-tempo" id="linhaTempo">
+            <li><strong>4</strong><small>anos</small><p>de experiência profissional internacional em São Paulo</p></li>
+            <li><strong>35</strong><small>anos</small><p>o corpo deu o primeiro sinal de que algo precisava de mudar</p></li>
+            <li><strong>43</strong><small>anos</small><p>foi mãe</p></li>
+            <li><strong>45</strong><small>anos</small><p>deixou o emprego fixo e decidiu empreender</p></li>
+          </ol>
+
+          <div class="credenciais rv">
+            <h3>Formação</h3>
+            <ul>
+              <li>Certificada em Life, Professional &amp; Leader Coaching</li>
+              <li>Facilitadora certificada Points of You®, com workshops regulares</li>
+              <li>Facilitadora certificada Unfolding Your Life Vision</li>
+              <li>Trabalho inspirado nos princípios da medicina de estilo de vida</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -493,8 +591,8 @@ p + p{margin-top:16px}
   <section class="sec sec--nevoa" id="servicos">
     <div class="wrap">
       <div class="sec-cab">
-        <p class="eyebrow rv">05 · Como posso ajudar</p>
-        <h2 class="rv">Escolhe o acompanhamento <em>certo para ti</em></h2>
+        <p class="eyebrow rv">Como posso ajudar</p>
+        <h2 class="tit">Escolhe o acompanhamento <em>certo para ti</em></h2>
         <p class="lead rv">Todos começam da mesma forma, com uma conversa gratuita de 30 minutos para perceber o teu pedido e as tuas expectativas.</p>
       </div>
       <div class="servicos">
@@ -539,12 +637,12 @@ p + p{margin-top:16px}
     </div>
   </section>
 
-  <!-- COMEÇA SEM PAGAR -->
-  <section class="sec" id="comecar">
+  <!-- COMEÇA POR AQUI -->
+  <section class="sec sec--girassol" id="comecar">
     <div class="wrap">
       <div class="sec-cab">
-        <p class="eyebrow rv">06 · Começa por aqui</p>
-        <h2 class="rv">Três formas gratuitas de dar <em>o primeiro passo</em></h2>
+        <p class="eyebrow rv">Começa por aqui</p>
+        <h2 class="tit">Três formas gratuitas de dar <em>o primeiro passo</em></h2>
         <p class="lead rv">Podes conhecer a Daniela e experimentar o método antes de decidires qualquer acompanhamento.</p>
       </div>
       <div class="passos">
@@ -574,18 +672,18 @@ p + p{margin-top:16px}
   </section>
 
   <!-- FAQ -->
-  <section class="sec sec--nevoa" id="faq">
+  <section class="sec" id="faq">
     <div class="wrap split split--topo">
       <div>
         <p class="eyebrow rv">Antes de decidires</p>
-        <h2 class="rv">Perguntas <em>frequentes</em></h2>
+        <h2 class="tit">Perguntas <em>frequentes</em></h2>
       </div>
       <div class="faq rv">
-        <details><summary>Tenho de trabalhar as quatro dimensões?</summary><p>Não. Podes começar pela dimensão que corresponde ao teu momento e, se fizer sentido, avançar depois para o processo integrado.</p></details>
-        <details><summary>As sessões são online ou presenciais?</summary><p>O coaching individual pode ser online ou presencial. Na conversa gratuita escolhemos o formato que funciona melhor para ti.</p></details>
-        <details><summary>Para que serve a conversa gratuita de 30 minutos?</summary><p>Para perceber o teu pedido e as tuas expectativas e escolher contigo o acompanhamento certo. Podes marcá-la <a class="link" data-wa="faq" href="#">pelo WhatsApp</a>.</p></details>
-        <details><summary>Quando começam as turmas de grupo?</summary><p>As turmas do coaching de grupo abrem em março e setembro. Envia uma mensagem <a class="link" data-wa="turmas" href="#">pelo WhatsApp</a> para saberes as datas da próxima.</p></details>
-        <details><summary>O método é só para mulheres com mais de 40 anos?</summary><p>Tenho especial interesse nas mulheres a partir dos 40, mas o acompanhamento é individualizado e respeita o momento de vida de cada mulher, seja ele qual for.</p></details>
+        <details><summary>Tenho de trabalhar as quatro dimensões?</summary><div class="faq__r"><div><p>Não. Podes começar pela dimensão que corresponde ao teu momento e, se fizer sentido, avançar depois para o processo integrado.</p></div></div></details>
+        <details><summary>As sessões são online ou presenciais?</summary><div class="faq__r"><div><p>O coaching individual pode ser online ou presencial. Na conversa gratuita escolhemos o formato que funciona melhor para ti.</p></div></div></details>
+        <details><summary>Para que serve a conversa gratuita de 30 minutos?</summary><div class="faq__r"><div><p>Para perceber o teu pedido e as tuas expectativas e escolher contigo o acompanhamento certo. Podes marcá-la <a class="link" data-wa="faq" href="#">pelo WhatsApp</a>.</p></div></div></details>
+        <details><summary>Quando começam as turmas de grupo?</summary><div class="faq__r"><div><p>As turmas do coaching de grupo abrem em março e setembro. Envia uma mensagem <a class="link" data-wa="turmas" href="#">pelo WhatsApp</a> para saberes as datas da próxima.</p></div></div></details>
+        <details><summary>O método é só para mulheres com mais de 40 anos?</summary><div class="faq__r"><div><p>Tenho especial interesse nas mulheres a partir dos 40, mas o acompanhamento é individualizado e respeita o momento de vida de cada mulher, seja ele qual for.</p></div></div></details>
       </div>
     </div>
   </section>
@@ -594,7 +692,7 @@ p + p{margin-top:16px}
   <section class="sec sec--escura fecho" id="fecho">
     <div class="wrap">
       <p class="eyebrow rv">Daniela Pizarro · Método Cuida-te</p>
-      <h2 class="rv">Não precisas de esperar que alguma coisa mude para <em>começares a cuidar de ti</em></h2>
+      <h2 class="tit">Não precisas de esperar que alguma coisa mude para <em>começares a cuidar de ti</em></h2>
       <p class="lead rv">Podes começar agora, a partir de onde estás, com aquilo que és e com aquilo que desejas construir.</p>
       <a class="btn rv" data-wa="fecho" href="#">Quero marcar a minha conversa gratuita <span class="seta">→</span></a>
       <p class="micro rv" style="color:rgba(255,255,255,.66)">Conversa gratuita de 30 minutos, para escolhermos juntas o melhor caminho.</p>
@@ -632,7 +730,7 @@ const DADOS = {
   email: 'danielapizarro.coach@icloud.com',
   instagram: '',      // PENDENTE: URL do Instagram da Daniela (vazio = linha escondida)
   roda: '',           // PENDENTE: link da avaliação Roda Cuida-te (vazio = botões levam à secção "Começa por aqui")
-  masterclass: '',    // PENDENTE: página da masterclass com formulário de nome e email
+  masterclass: '',    // mais tarde: página da masterclass com formulário de nome e email
   mensagens: {
     header:     'Olá Daniela! Vi o teu site e gostava de marcar a conversa gratuita de 30 minutos.',
     menu:       'Olá Daniela! Vi o teu site e gostava de marcar a conversa gratuita de 30 minutos.',
@@ -651,6 +749,7 @@ const DADOS = {
 
 document.documentElement.classList.add('js');
 document.getElementById('ano').textContent = new Date().getFullYear();
+const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* WhatsApp: mensagem própria por botão */
 document.querySelectorAll('[data-wa]').forEach(a => {
@@ -682,10 +781,90 @@ if (DADOS.masterclass) {
   document.querySelectorAll('[data-masterclass-acao]').forEach(emBreve);
 }
 
-/* Header: ganha fundo após 24px */
+/* Partir texto em palavras (mantém <em> e <span>), para os títulos e o manifesto */
+function partir(el, cls) {
+  let k = 0;
+  const andar = no => {
+    [...no.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+          const w = document.createElement('span'); w.className = cls;
+          if (cls === 'w') { const i = document.createElement('span'); i.textContent = t; w.appendChild(i); w.style.setProperty('--k', k); }
+          else { w.textContent = t; }
+          k++; frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) andar(n);
+    });
+  };
+  andar(el);
+}
+document.querySelectorAll('.tit').forEach(t => partir(t, 'w'));
+
+/* Reveal: texto, títulos, fotos e linha do tempo */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+/* a máscara é vigiada pela figura (o clip-path a 100% faz o observador ignorá-la) */
+document.querySelectorAll('.rv,.tit,.hero__figura,.sobre__foto,.linha-tempo').forEach(el => io.observe(el));
+
+/* Manifesto: as palavras acendem à medida que se lê */
+const man = document.getElementById('manifesto');
+partir(man, 'p');
+const palavras = [...man.querySelectorAll('.p')];
+let pedido = false;
+function acender() {
+  pedido = false;
+  const r = man.getBoundingClientRect(), vh = innerHeight;
+  const prog = Math.min(1, Math.max(0, (vh * .82 - r.top) / (r.height + vh * .3)));
+  const n = Math.round(prog * palavras.length);
+  palavras.forEach((p, i) => p.classList.toggle('aceso', i < n));
+}
+if (semMovimento) palavras.forEach(p => p.classList.add('aceso'));
+else { addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(acender); } }, {passive:true}); acender(); }
+
+/* Método: a Roda completa-se dimensão a dimensão */
+const roda = document.getElementById('roda');
+const quads = [...roda.querySelectorAll('.q')];
+const nomes = ['Identidade','Valor','Equilíbrio','Propósito'];
+const dims = [...document.querySelectorAll('.dim')];
+const marcar = i => {
+  quads.forEach((q, j) => { q.classList.toggle('on', j <= i); q.classList.toggle('atual', j === i); });
+  document.getElementById('rodaN').textContent = `0${i + 1} / 04`;
+  document.getElementById('rodaNome').textContent = nomes[i];
+};
+marcar(0);
+const ioDim = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) marcar(+e.target.dataset.dim); }),
+  {rootMargin:'-45% 0px -45% 0px'});
+dims.forEach(d => ioDim.observe(d));
+/* No telemóvel a Roda grande some: cada dimensão leva uma Roda pequena com o seu quadrante aceso */
+dims.forEach((d, i) => {
+  const mini = roda.cloneNode(true);
+  mini.removeAttribute('id'); mini.setAttribute('class', 'roda-svg dim__mini'); mini.setAttribute('aria-hidden', 'true');
+  mini.querySelectorAll('.q').forEach((q, j) => q.classList.toggle('on', j === i));
+  d.querySelector('.dim__cab').prepend(mini);
+});
+
+/* Header: fundo após 24px, esconde ao descer e volta ao subir */
 const topo = document.getElementById('topo');
-const onScroll = () => topo.classList.toggle('rolado', scrollY > 24);
+let ultimoY = scrollY;
+const onScroll = () => {
+  const y = scrollY;
+  topo.classList.toggle('rolado', y > 24);
+  if (!document.body.style.overflow) topo.classList.toggle('escondido', y > 400 && y > ultimoY);
+  ultimoY = y;
+};
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* Link do menu ativo conforme a secção */
+const navLinks = [...document.querySelectorAll('.topo__nav a')];
+const ioNav = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('ativo', a.getAttribute('href') === '#' + e.target.id));
+}), {rootMargin:'-50% 0px -50% 0px'});
+navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) ioNav.observe(s); });
 
 /* Menu mobile */
 const menu = document.getElementById('menu'), abrir = document.getElementById('abrirMenu');
@@ -694,12 +873,6 @@ abrir.addEventListener('click', () => setMenu(true));
 document.getElementById('fecharMenu').addEventListener('click', () => setMenu(false));
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
-/* Reveal */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-}), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
 /* CTA fixo mobile: aparece depois do hero, some no fecho e no rodapé */
 const cta = document.getElementById('ctaFixo');
