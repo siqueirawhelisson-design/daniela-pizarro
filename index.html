@@ -74,7 +74,8 @@ h1 em,h2 em{font-style:italic;color:var(--acento)}
 p{max-width:60ch;text-wrap:pretty}
 .lead{font-size:clamp(1.06rem,1.25vw,1.2rem);color:var(--texto-suave)}
 .eyebrow{display:flex;align-items:flex-start;gap:12px;font:600 .74rem/1.6 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-escuro)}
-.eyebrow::before{content:"";flex:none;width:28px;height:1px;margin-top:.8em;background:currentColor;opacity:.6}
+.eyebrow::before{content:"";flex:none;width:28px;height:1px;margin-top:.8em;background:currentColor;opacity:.6;transform-origin:left;transition:transform .9s var(--ease) .15s}
+.js .eyebrow.rv:not(.in)::before{transform:scaleX(0)}
 @media (max-width:520px){.eyebrow{letter-spacing:.14em}}
 .eyebrow + h2,.eyebrow + h1{margin-top:22px}
 h2 + p,h2 + .lead{margin-top:24px}
@@ -154,7 +155,7 @@ p + p{margin-top:16px}
 .hero h1 .l2{display:block;padding-left:clamp(0px,16vw,260px)}
 /* a foto começa por baixo do título e só o topo do arco (fundo claro) fica sob a última linha: o rosto nunca leva letras, em nenhuma largura */
 .hero__figura{grid-column:8 / 13;grid-row:2;align-self:start;position:relative;z-index:1;margin-top:clamp(-72px,-3.5vw,-24px)}
-.hero__texto{grid-column:1 / 7;grid-row:2;padding-top:clamp(36px,4vw,56px)}
+.hero__texto{grid-column:1 / 7;grid-row:2;align-self:start;padding-top:clamp(36px,4vw,56px)}
 .hero .lead{max-width:42ch}
 .hero__ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:34px}
 /* legenda da foto: nome + título, como no post dela */
@@ -174,14 +175,15 @@ p + p{margin-top:16px}
 }
 @media (max-width:520px){.factos{grid-template-columns:1fr 1fr}.factos div{padding:0 16px}.factos div:nth-child(3){padding-left:0;border-left:0}}
 
-/* ---------- Retratos: arco no topo (padrão da marca), revelação por máscara ---------- */
-.arco{border-radius:999px 999px 8px 8px;overflow:hidden;aspect-ratio:4/5}
+/* ---------- Retrato do topo: cortina coral que atravessa e revela a foto (assinatura do Rising) ---------- */
+.arco{position:relative;border-radius:999px 999px 8px 8px;overflow:hidden;aspect-ratio:4/5}
 .arco img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.mascara{overflow:hidden}
-.js .mascara{clip-path:inset(100% 0 0 0 round 999px 999px 8px 8px);transition:clip-path 1.4s var(--ease-io)}
-.js .mascara img{transform:scale(1.14);transition:transform 1.8s var(--ease)}
-.js .in > .mascara{clip-path:inset(0 0 0 0 round 999px 999px 8px 8px)}
-.js .in > .mascara img{transform:none}
+.cortina::after{content:"";position:absolute;inset:0;background:var(--acento);transform:scaleX(0)}
+.js .cortina img{opacity:0}
+.js .in > .cortina::after{animation:cortina 1.3s var(--ease-io) both}
+.js .in > .cortina img{animation:surge 1.7s var(--ease) .62s both}
+@keyframes cortina{0%{transform-origin:left;transform:scaleX(0)}46%{transform-origin:left;transform:scaleX(1)}54%{transform-origin:right;transform:scaleX(1)}100%{transform-origin:right;transform:scaleX(0)}}
+@keyframes surge{0%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:none}}
 
 /* ---------- Títulos que sobem palavra a palavra (máscara por palavra) ---------- */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .12em 0;margin:0 -.08em -.12em 0}
@@ -265,9 +267,12 @@ p + p{margin-top:16px}
 
 /* ---------- Sobre: retrato grande à esquerda, percurso em linha do tempo ---------- */
 .sobre{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--gap-col);align-items:start}
-.sobre__foto{margin:0}
+.sobre__foto{margin:0 22px 22px 0}
+.sobre__foto > div{position:relative;isolation:isolate}
+.sobre__foto > div::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;background:var(--equilibrio);transform:translate(22px,22px);transition:transform 1.2s var(--ease) .35s}
+.js .sobre__foto:not(.in) > div::before{transform:none}
 .sobre__foto img{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
-.sobre__foto figcaption{margin-top:12px;font-size:.8rem;color:var(--texto-suave)}
+.sobre__foto figcaption{margin-top:36px;font-size:.8rem;color:var(--texto-suave)}
 @media (max-width:1000px){.sobre{grid-template-columns:1fr}.sobre__foto{max-width:380px}}
 .linha-tempo{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--linha);position:relative}
 .linha-tempo::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--acento);transform:scaleX(var(--prog,0));transform-origin:left;transition:transform 1.6s var(--ease-io)}
@@ -335,6 +340,7 @@ p + p{margin-top:16px}
 
 /* ---------- CTA final + rodapé ---------- */
 .fecho{text-align:left}
+.js .fecho{clip-path:circle(var(--raio,150%) at 50% 100%)}
 .fecho h2{font-size:clamp(2.4rem,6vw,5.6rem);max-width:16ch;line-height:1.02}
 .fecho .lead{max-width:46ch;margin-top:32px}
 .fecho .btn{margin-top:40px}
@@ -365,6 +371,7 @@ p + p{margin-top:16px}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv,.js .tit .w > span,.js .mascara,.js .mascara img{opacity:1;transform:none;clip-path:none}
   .js .manifesto .p{opacity:1}
+  .js .fecho{clip-path:none}
 }
 </style>
 </head>
@@ -407,7 +414,7 @@ p + p{margin-top:16px}
       <!-- Frase de marca: a Daniela pede que leve sempre ponto final (exceção à regra dos títulos) -->
       <h1 class="tit">Cuidar de ti não é luxo. <span class="l2">É <em>estratégia.</em></span></h1>
       <figure class="hero__figura">
-        <div class="arco mascara"><img src="assets/img/daniela-retrato.webp" alt="Daniela Pizarro, de blazer preto, sobre fundo claro, a sorrir para a câmara" width="1122" height="1402"></div>
+        <div class="arco cortina"><img src="assets/img/daniela-retrato.webp" alt="Daniela Pizarro, de blazer preto, sobre fundo claro, a sorrir para a câmara" width="1122" height="1402"></div>
         <figcaption class="hero__legenda rv" style="--i:4"><strong>Daniela Pizarro</strong><span>Life Coach e SelfCare Coach</span></figcaption>
       </figure>
       <div class="hero__texto">
@@ -693,7 +700,7 @@ p + p{margin-top:16px}
       <p class="eyebrow rv">Daniela Pizarro · Método Cuida-te</p>
       <h2 class="tit">Não precisas de esperar que alguma coisa mude para <em>começares a cuidar de ti</em></h2>
       <p class="lead rv">Podes começar agora, a partir de onde estás, com aquilo que és e com aquilo que desejas construir.</p>
-      <a class="btn rv" data-wa="fecho" href="#">Quero marcar a minha conversa gratuita <span class="seta">→</span></a>
+      <a class="btn rv" data-wa="fecho" data-iman href="#">Quero marcar a minha conversa gratuita <span class="seta">→</span></a>
       <p class="micro rv" style="color:rgba(255,255,255,.66)">Conversa gratuita de 30 minutos, para escolhermos juntas o melhor caminho.</p>
     </div>
   </section>
@@ -807,7 +814,7 @@ document.querySelectorAll('.tit').forEach(t => partir(t, 'w'));
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
 }), {threshold:.15, rootMargin:'0px 0px -6% 0px'});
-/* a máscara é vigiada pela figura (o clip-path a 100% faz o observador ignorá-la) */
+/* a cortina do topo é vigiada pela figura (a foto começa invisível) */
 document.querySelectorAll('.rv,.tit,.hero__figura,.linha-tempo').forEach(el => io.observe(el));
 
 /* Manifesto: as palavras acendem à medida que se lê */
@@ -846,6 +853,29 @@ dims.forEach((d, i) => {
   mini.querySelectorAll('.q').forEach((q, j) => q.classList.toggle('on', j === i));
   d.querySelector('.dim__cab').prepend(mini);
 });
+
+/* Fecho: o círculo abre à medida que a secção entra no ecrã */
+const fecho = document.getElementById('fecho');
+let pedFecho = false;
+function abrirFecho() {
+  pedFecho = false;
+  const r = fecho.getBoundingClientRect(), vh = innerHeight;
+  const prog = Math.min(1, Math.max(0, (vh - r.top) / (vh * .4)));
+  fecho.style.setProperty('--raio', (12 + prog * 138).toFixed(1) + '%');
+}
+if (!semMovimento) { addEventListener('scroll', () => { if (!pedFecho) { pedFecho = true; requestAnimationFrame(abrirFecho); } }, {passive:true}); abrirFecho(); }
+
+/* Botão magnético do fecho: segue o cursor uns píxeis (só com rato) */
+if (!semMovimento && matchMedia('(hover:hover)').matches) {
+  document.querySelectorAll('[data-iman]').forEach(b => {
+    b.style.transition = 'opacity .9s var(--ease),transform .5s var(--ease),color .38s var(--ease),border-color .38s';
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+}
 
 /* Header: fundo após 24px, esconde ao descer e volta ao subir */
 const topo = document.getElementById('topo');
