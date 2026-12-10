@@ -149,7 +149,8 @@ p + p{margin-top:16px}
 .menu .btn{background:#fff;color:var(--tinta);border-color:#fff;align-self:flex-start}
 
 /* ---------- Hero (10/12, cópia fiel da referência do Whelisson): texto à esquerda, Daniela recortada sobre formas de cor à direita ---------- */
-.hero{position:relative;min-height:min(100svh,980px);display:flex;align-items:center;padding:clamp(104px,8.5vw,130px) 0 clamp(48px,5vw,80px);background:var(--papel);overflow:hidden}
+.hero{position:relative;min-height:min(100svh,980px);display:flex;align-items:center;padding:clamp(104px,8.5vw,130px) 0 clamp(48px,5vw,80px);background:linear-gradient(90deg,rgba(253,247,239,.9) 0%,rgba(253,247,239,.78) 38%,rgba(253,247,239,.3) 62%,rgba(253,247,239,.12) 100%),url(assets/img/hero-lisboa.webp) center bottom/cover no-repeat var(--papel);overflow:hidden}
+@media (max-width:900px){.hero{background:linear-gradient(180deg,rgba(253,247,239,.88) 0%,rgba(253,247,239,.7) 50%,rgba(253,247,239,.2) 100%),url(assets/img/hero-lisboa.webp) 70% bottom/cover no-repeat var(--papel)}}
 .hero > .wrap,.topo .wrap{max-width:1600px}
 .hero > .wrap{position:relative;z-index:3;width:100%}
 .hero__texto{max-width:min(54%,800px)}
@@ -473,16 +474,7 @@ p + p{margin-top:16px}
       </div>
     </div>
     <div class="hero__arte">
-      <svg viewBox="0 0 1040 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <circle cx="900" cy="530" r="470" fill="#F7CDB8"/>
-        <circle cx="740" cy="770" r="480" fill="#5FA37F"/>
-      </svg>
       <img class="hero__foto" src="assets/img/daniela-recorte.webp" alt="Daniela Pizarro, de blazer preto, a sorrir para a câmara" width="1122" height="1346" fetchpriority="high">
-      <svg class="frente" viewBox="0 0 1040 940" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <path d="M0 940C70 890 170 846 300 836 420 827 520 850 590 890 625 912 650 930 665 940Z" fill="#F4B63F"/>
-        <path d="M330 940C560 905 760 862 905 810 965 788 1008 766 1040 750V940Z" fill="#F7CDB8"/>
-        <path d="M420 940C630 915 805 878 935 830 985 811 1018 792 1040 778V940Z" fill="#E8643A"/>
-      </svg>
     </div>
   </section>
 
