@@ -204,6 +204,11 @@ p + p{margin-top:16px}
 .js .manifesto .p{opacity:.16}
 .js .manifesto .p.aceso{opacity:1}
 .visao__nota{margin-top:clamp(32px,4vw,52px);max-width:52ch}
+/* Visão centrada (10/12): só a frase, a ocupar a largura, sem vazio à direita */
+#visao .wrap{text-align:center}
+#visao .eyebrow{display:block;text-align:center;margin-inline:auto;max-width:none}
+#visao .manifesto{margin-inline:auto;max-width:28ch;font-size:clamp(1.9rem,4.2vw,3.6rem)}
+#visao .visao__nota{margin-inline:auto}
 .manifesto em{font-style:normal;font-weight:400;color:var(--acento-escuro)}
 
 /* ---------- Para quem é: frases grandes, cada número na cor de uma dimensão ---------- */
@@ -582,7 +587,7 @@ p + p{margin-top:16px}
         </div>
       </div>
 
-      <!-- A história pelas idades (10/12): cada idade ocupa o ecrã. Fotos PENDENTES: pôr <img class="idade__foto"> dentro de .idade__texto quando houver -->
+      <!-- A história pelas idades (10/12): cada idade ocupa o ecrã. Fotos PENDENTES: pôr uma imagem com a classe idade__foto dentro de .idade__texto quando houver -->
       <ol class="idades">
         <li class="idade" style="--c:var(--identidade)">
           <p class="idade__num"><span>35</span><small>anos</small></p>
