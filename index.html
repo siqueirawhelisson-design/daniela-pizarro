@@ -197,36 +197,36 @@ p + p{margin-top:16px}
 .js .tit.in .w > span{transform:none}
 
 /* ---------- Faixa corrida: as 4 dimensões, cada ponto na cor da sua ---------- */
-.faixa{background:var(--tinta);color:#fff;overflow:hidden;padding:20px 0;white-space:nowrap}
-.faixa__trilho{display:inline-flex;gap:40px;animation:correr 60s linear infinite;font:400 .82rem var(--f-corpo);letter-spacing:3px;text-transform:uppercase}
-.faixa__trilho span{display:inline-flex;align-items:center;gap:40px}
-.faixa__trilho span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--identidade)}
-.faixa__trilho span:nth-child(4n+2)::after{background:var(--valor)}
-.faixa__trilho span:nth-child(4n+3)::after{background:var(--equilibrio)}
-.faixa__trilho span:nth-child(4n+4)::after{background:var(--acento-claro)}
-@keyframes correr{to{transform:translateX(-50%)}}
 
 /* ---------- Visão: o manifesto acende-se palavra a palavra com o scroll ---------- */
 .manifesto{font:300 clamp(1.7rem,3.6vw,3.1rem)/1.3 var(--f-titulo);letter-spacing:-.02em;color:var(--tinta);max-width:22ch}
 .manifesto .p{transition:opacity .35s linear}
 .js .manifesto .p{opacity:.16}
 .js .manifesto .p.aceso{opacity:1}
+.visao__nota{margin-top:clamp(32px,4vw,52px);max-width:52ch}
 .manifesto em{font-style:normal;font-weight:400;color:var(--acento-escuro)}
-.visao__corpo{margin-top:clamp(64px,8vw,112px);padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--linha)}
-.visao__corpo h2{font-size:clamp(1.8rem,3.2vw,2.7rem)}
 
 /* ---------- Para quem é: frases grandes, cada número na cor de uma dimensão ---------- */
-.reconhece{list-style:none;counter-reset:n;border-top:1px solid var(--linha-escura)}
-.reconhece li{counter-increment:n;display:grid;grid-template-columns:clamp(56px,8vw,120px) 1fr;gap:16px;align-items:baseline;padding:clamp(22px,2.6vw,32px) 0;border-bottom:1px solid var(--linha-escura)}
-.reconhece li::before,.reconhece p{transition:transform .5s var(--ease)}
-.reconhece li::before{content:counter(n,decimal-leading-zero);font:500 .9rem/1.6 var(--f-corpo);letter-spacing:1px;font-variant-numeric:tabular-nums;color:var(--c,var(--acento-claro))}
-.reconhece li:nth-child(4n+1){--c:#F28A63}   /* coral clareado para 5:1 sobre petróleo */
-.reconhece li:nth-child(4n+2){--c:var(--valor)}
-.reconhece li:nth-child(4n+3){--c:#8CC5A5}   /* salva clareado para 6:1 sobre petróleo */
-.reconhece li:nth-child(4n+4){--c:var(--acento-claro)}
-.reconhece p{font:300 clamp(1.15rem,1.9vw,1.6rem)/1.45 var(--f-titulo);color:#fff;max-width:36ch}
-@media (hover:hover){.reconhece li:hover::before,.reconhece li:hover p{transform:translateX(12px)}}
-.nota-fim{margin-top:48px;font:italic 300 clamp(1.1rem,1.6vw,1.35rem)/1.5 var(--f-titulo);color:var(--acento-claro)}
+/* Espelho: cada frase é um botão "sou eu"; ao tocar, ganha a cor da dimensão */
+.espelho__instr{margin-top:-24px;margin-bottom:28px;font-size:.95rem;color:rgba(255,255,255,.66)}
+.espelho{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,20px)}
+.espelho__frase{width:100%;height:100%;min-height:clamp(170px,16vw,220px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;text-align:left;padding:clamp(24px,2.6vw,36px);border:1px solid var(--linha-escura);border-radius:4px;background:transparent;color:#fff;cursor:pointer;font:inherit;transition:background .45s var(--ease),color .45s,border-color .45s,transform .45s var(--ease)}
+.espelho__txt{font:italic 500 clamp(1.3rem,2.2vw,1.9rem)/1.3 'Lora',Georgia,serif}
+.espelho__eu{display:inline-flex;align-items:center;gap:10px;font:600 .74rem/1 var(--f-corpo);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.espelho__eu svg{width:22px;height:22px;padding:3px;border:1.5px solid currentColor;border-radius:50%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.espelho__eu svg path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .5s var(--ease) .1s}
+@media (hover:hover){.espelho__frase:hover{border-color:var(--c);transform:translateY(-3px)}}
+.espelho__frase:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.espelho__frase[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--tinta)}
+.espelho__frase[aria-pressed="true"] .espelho__eu{color:var(--tinta)}
+.espelho__frase[aria-pressed="true"] .espelho__eu svg path{stroke-dashoffset:0}
+.espelho__fim{margin-top:clamp(40px,5vw,64px)}
+.js .espelho__fim{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s var(--ease),opacity .7s}
+.js .espelho__fim > *{min-height:0;overflow:hidden}
+.js .espelho__fim.on{grid-template-rows:1fr;opacity:1}
+.espelho__conta{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acento-claro)}
+.espelho__frase-fim{margin:10px 0 28px;font:italic 500 clamp(1.5rem,2.8vw,2.3rem)/1.3 'Lora',Georgia,serif;color:#fff}
+@media (max-width:700px){.espelho{grid-template-columns:1fr}}
 
 /* ---------- Método: a Roda fica presa ao lado e completa-se dimensão a dimensão ---------- */
 .metodo{display:grid;grid-template-columns:.85fr 1.15fr;gap:var(--gap-col);align-items:start}
@@ -258,12 +258,6 @@ p + p{margin-top:16px}
   .dim__mini .q{stroke:var(--nevoa)}
 }
 
-.como{margin-top:clamp(72px,9vw,120px)}
-.lista{list-style:none;border-top:1px solid var(--linha);counter-reset:n}
-.lista li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid var(--linha);counter-increment:n}
-.lista li::before{content:counter(n,decimal-leading-zero);font:500 .9rem/1.9 var(--f-corpo);letter-spacing:1px;color:var(--acento-escuro)}
-.lista h3{font-size:clamp(1.15rem,1.6vw,1.35rem)}
-.lista h3 + p{margin-top:6px;color:var(--texto-suave)}
 .roda-cta{margin-top:clamp(56px,7vw,88px);display:grid;grid-template-columns:auto 1fr auto;gap:24px 40px;align-items:center;padding:clamp(28px,3vw,40px);background:var(--papel);border-radius:6px}
 .roda-cta img{width:72px;height:72px}
 .roda-cta h3{font-size:clamp(1.3rem,2vw,1.6rem)}
@@ -279,15 +273,18 @@ p + p{margin-top:16px}
 .sobre__foto img{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 .sobre__foto figcaption{margin-top:36px;font-size:.8rem;color:var(--texto-suave)}
 @media (max-width:1000px){.sobre{grid-template-columns:1fr}.sobre__foto{max-width:380px}}
-.linha-tempo{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--linha);position:relative}
-.linha-tempo::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--acento);transform:scaleX(var(--prog,0));transform-origin:left;transition:transform 1.6s var(--ease-io)}
-.linha-tempo.in{--prog:1}
-.linha-tempo li{padding:26px 20px 0 0;position:relative}
-.linha-tempo li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--papel);border:1px solid var(--acento)}
-.linha-tempo strong{display:block;font:300 clamp(2.4rem,4.2vw,3.6rem)/1 var(--f-titulo);letter-spacing:-.04em;color:var(--acento-escuro)}
-.linha-tempo small{display:block;margin-top:4px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave)}
-.linha-tempo p{margin-top:12px;font-size:.92rem;line-height:1.55}
-@media (max-width:760px){.linha-tempo{grid-template-columns:1fr 1fr;row-gap:36px}}
+/* A história pelas idades: número enorme que sobe por máscara, frase grande ao lado */
+.idades{list-style:none;margin-top:clamp(72px,9vw,128px);border-top:1px solid var(--linha)}
+.idade{min-height:min(78svh,720px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(40px,5vw,72px) 0;border-bottom:1px solid var(--linha)}
+.idade__num{display:flex;align-items:baseline;gap:.25em;overflow:hidden;font:700 clamp(7rem,19vw,17rem)/.9 'Lora',Georgia,serif;letter-spacing:-.04em;color:var(--c)}
+.idade__num span{display:block;transition:transform 1.1s var(--ease)}
+.idade__num small{font:600 clamp(.8rem,1vw,.95rem)/1 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--texto-suave)}
+.idade__num--hoje{font-style:italic;font-weight:600;font-size:clamp(5rem,13vw,11.5rem)}
+.js .idade__num span{transform:translateY(105%)}
+.js .idade.in .idade__num span{transform:none}
+.idade__texto p{font:500 clamp(1.4rem,2.5vw,2.2rem)/1.35 'Lora',Georgia,serif;color:var(--tinta);max-width:22ch}
+.idade__foto{margin-top:28px;width:min(100%,360px);aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+@media (max-width:760px){.idade{grid-template-columns:1fr;min-height:0}}
 .credenciais{margin-top:clamp(48px,6vw,72px)}
 .credenciais h3{font:600 .74rem/1.6 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-escuro)}
 .credenciais ul{list-style:none;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
@@ -303,20 +300,32 @@ p + p{margin-top:16px}
 .sec-cab--centro > *{margin-inline:auto}
 .sec-cab--centro h2{max-width:22ch}
 .sec-cab--centro .lead{max-width:56ch}
-.cartoes{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.6vw,24px);align-items:stretch}
-.cartao{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;padding:clamp(18px,1.6vw,24px) clamp(18px,1.6vw,24px) clamp(24px,2.2vw,30px);color:var(--texto)}
-.cartao__img{width:100%;aspect-ratio:4/3;background:var(--nevoa);display:grid;place-items:center;overflow:hidden}
-.cartao__img span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave);padding:12px}
-.cartao__img img{width:100%;height:100%;object-fit:cover}
-.sec--escura .cartao h3{margin-top:22px;font:500 clamp(1.35rem,1.7vw,1.6rem)/1.2 'Lora',Georgia,serif;letter-spacing:0;color:var(--tinta)}
-.cartao__tag{margin-top:6px;font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--acento-escuro)}
-.cartao > p:not(.cartao__tag){margin-top:14px;font-size:.95rem;line-height:1.75;color:var(--texto)}
-.cartao b{font-weight:500;color:var(--tinta)}
-.cartao__btn{margin-top:auto;display:inline-block;padding:17px 26px;border-radius:8px;background:var(--tinta);color:#fff;font:600 .8rem/1.3 var(--f-corpo);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .3s}
-.cartao > p:last-of-type{margin-bottom:24px}
+/* Cartas Points of You: frente com imagem e nome (como as cartas dela), verso com o texto e o botão */
+.cartas__instr{margin:-24px auto 28px;max-width:none;text-align:center;font-size:.95rem;color:rgba(255,255,255,.66)}
+.cartas{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,28px);align-items:stretch}
+.carta{perspective:1800px}
+.carta__in{position:relative;display:grid;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.9,.3,1)}
+.carta.virada .carta__in{transform:rotateY(180deg)}
+@media (hover:hover){.carta:not(.virada):hover .carta__in{transform:rotateY(-7deg) translateY(-6px)}}
+.carta__frente,.carta__verso{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:6px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 24px 48px -28px rgba(0,0,0,.55)}
+.carta__frente{position:relative;background:#fff;padding:14px 14px 18px}
+.carta__img{width:100%;aspect-ratio:3/4;border-radius:2px;background:var(--c);display:flex;align-items:flex-end;overflow:hidden}
+.carta__img span{padding:14px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta);opacity:.7}
+.carta__img img{width:100%;height:100%;object-fit:cover}
+.sec--escura .carta__nome{margin-top:16px;font:600 .8rem/1.4 var(--f-corpo);letter-spacing:.22em;text-transform:uppercase;color:var(--tinta)}
+.carta__virar,.carta__voltar{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:6px 4px;background:none;border:0;cursor:pointer;font:500 .78rem/1 var(--f-corpo);color:var(--texto-suave)}
+.carta__virar::after{content:"";position:absolute;inset:0}
+.carta__virar svg,.carta__voltar svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.carta__virar:focus-visible,.carta__voltar:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.carta__verso{transform:rotateY(180deg);background:var(--papel);justify-content:center;padding:clamp(24px,2.4vw,34px) clamp(18px,1.8vw,26px);border-top:8px solid var(--c);color:var(--texto)}
+.carta__titulo{margin-top:8px;font:500 clamp(1.35rem,1.7vw,1.6rem)/1.2 'Lora',Georgia,serif;color:var(--tinta)}
+.carta__texto{margin:14px 0 26px;font-size:.98rem;line-height:1.7}
+.cartao__tag{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acento-escuro)}
+.cartao__btn{display:inline-block;padding:16px 22px;border-radius:8px;background:var(--tinta);color:#fff;font:600 .78rem/1.3 var(--f-corpo);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .3s}
 .cartao__btn:hover{background:var(--acento-escuro)}
-@media (max-width:1100px){.cartoes{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.cartoes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.carta__in{transition:none}}
+@media (max-width:1100px){.cartas{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cartas{grid-template-columns:1fr;max-width:360px;margin-inline:auto}}
 
 /* ---------- Começa por aqui: a secção girassol (a única cor chapada grande) ---------- */
 .sec--girassol{background:var(--girassol);color:var(--tinta)}
@@ -348,11 +357,6 @@ p + p{margin-top:16px}
 .faq__r p{padding:0 0 26px;color:var(--texto-suave)}
 
 /* ---------- CTA final + rodapé ---------- */
-.fecho{text-align:left}
-.js .fecho{clip-path:circle(var(--raio,150%) at 50% 100%)}
-.fecho h2{font-size:clamp(2.1rem,4.6vw,3.9rem);max-width:18ch;line-height:1.14}
-.fecho .lead{max-width:46ch;margin-top:32px}
-.fecho .btn{margin-top:40px}
 .rodape{background:var(--tinta-2);color:rgba(255,255,255,.66);padding:72px 0 32px;font-size:.9rem}
 .rodape a{color:#fff;text-decoration:none}
 .rodape a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -384,9 +388,8 @@ p + p{margin-top:16px}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv,.js .tit .w > span,.js .mascara,.js .mascara img{opacity:1;transform:none;clip-path:none}
+  .js .idade__num span,.js .rv,.js .tit .w > span,.js .mascara,.js .mascara img{opacity:1;transform:none;clip-path:none}
   .js .manifesto .p{opacity:1}
-  .js .fecho{clip-path:none}
 }
 </style>
 </head>
@@ -451,27 +454,13 @@ p + p{margin-top:16px}
     </div>
   </section>
 
-  <div class="faixa" aria-hidden="true"><div class="faixa__trilho">
-    <span>Identidade</span><span>Valor</span><span>Equilíbrio</span><span>Propósito</span>
-    <span>Identidade</span><span>Valor</span><span>Equilíbrio</span><span>Propósito</span>
-    <span>Identidade</span><span>Valor</span><span>Equilíbrio</span><span>Propósito</span>
-    <span>Identidade</span><span>Valor</span><span>Equilíbrio</span><span>Propósito</span>
-  </div></div>
 
   <!-- VISÃO -->
   <section class="sec" id="visao">
     <div class="wrap">
       <p class="eyebrow rv">A minha visão</p>
       <blockquote class="manifesto" id="manifesto" style="margin-top:28px">Cuidar de ti não é uma recompensa, uma obrigação ou algo para quando sobra tempo. É uma <em>escolha consciente</em> e uma <em>estratégia para viver melhor.</em></blockquote>
-      <div class="visao__corpo split split--topo">
-        <h2 class="rv">Não acredito em fórmulas <em>universais</em></h2>
-        <div>
-          <p class="lead rv">Acredito que o desenvolvimento pessoal começa quando decidimos olhar para nós próprias com mais consciência.</p>
-          <p class="rv">Conhecer quem somos, reconhecer o nosso valor, compreender as nossas necessidades e aprender a cuidar de nós são partes de uma vida mais equilibrada e com significado.</p>
-          <p class="rv">Cada mulher tem uma história, um contexto, necessidades e objetivos diferentes. Por isso o acompanhamento é individualizado, respeita o teu momento de vida e ajuda-te a encontrar as tuas próprias respostas.</p>
-          <p class="rv">O meu trabalho integra coaching, reflexão, autoconhecimento e desenvolvimento pessoal, para transformar consciência em escolhas e escolhas em ação.</p>
-        </div>
-      </div>
+      <p class="lead rv visao__nota">Cada mulher tem uma história, um contexto, necessidades e objetivos diferentes. Por isso o acompanhamento respeita o teu momento de vida e ajuda-te a encontrar as tuas próprias respostas.</p>
     </div>
   </section>
 
@@ -482,15 +471,19 @@ p + p{margin-top:16px}
         <p class="eyebrow rv">Para quem é</p>
         <h2 class="rv">Para mulheres que decidiram <em>investir em si</em></h2>
       </div>
-      <ol class="reconhece">
-        <li class="rv"><p>Queres conhecer-te melhor e perceber quem és nesta fase da tua vida.</p></li>
-        <li class="rv"><p>Queres recuperar a confiança e fortalecer a tua autoestima.</p></li>
-        <li class="rv"><p>Queres cuidar do teu bem-estar físico, emocional e mental de forma sustentável.</p></li>
-        <li class="rv"><p>Queres construir uma nova relação contigo própria.</p></li>
-        <li class="rv"><p>Passaste os 40 e vês esta fase como a oportunidade de redefinir prioridades e começar um novo capítulo.</p></li>
-        <li class="rv"><p>Sentes que está na altura de fazer escolhas mais alinhadas com aquilo que desejas para a tua vida.</p></li>
-      </ol>
-      <p class="nota-fim rv">Não precisas de ter tudo resolvido para começar.</p>
+      <!-- Espelho (10/12): frases na voz de quem visita; toca em "sou eu" e, no fim, aparece o convite -->
+      <p class="espelho__instr rv">Toca nas frases em que te reconheces.</p>
+      <ul class="espelho" id="espelho">
+        <li class="rv"><button type="button" class="espelho__frase" aria-pressed="false" style="--c:#F28A63"><span class="espelho__txt">“Já não sei bem quem sou nesta fase da minha vida.”</span><span class="espelho__eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sou eu</span></button></li>
+        <li class="rv" style="--i:1"><button type="button" class="espelho__frase" aria-pressed="false" style="--c:var(--valor)"><span class="espelho__txt">“Perdi a confiança que tinha em mim.”</span><span class="espelho__eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sou eu</span></button></li>
+        <li class="rv" style="--i:2"><button type="button" class="espelho__frase" aria-pressed="false" style="--c:#8CC5A5"><span class="espelho__txt">“Cuido de todos, menos de mim.”</span><span class="espelho__eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sou eu</span></button></li>
+        <li class="rv" style="--i:3"><button type="button" class="espelho__frase" aria-pressed="false" style="--c:var(--acento-claro)"><span class="espelho__txt">“Passei os 40 e quero começar um novo capítulo.”</span><span class="espelho__eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sou eu</span></button></li>
+      </ul>
+      <div class="espelho__fim" id="espelhoFim" aria-live="polite"><div>
+        <p class="espelho__conta" id="espelhoConta"></p>
+        <p class="espelho__frase-fim">Não precisas de ter tudo resolvido para começar.</p>
+        <a class="btn" data-wa="espelho" href="#">Quero marcar a minha conversa gratuita <span class="seta">→</span></a>
+      </div></div>
     </div>
   </section>
 
@@ -500,7 +493,7 @@ p + p{margin-top:16px}
       <div class="sec-cab">
         <p class="eyebrow rv">Método Cuida-te</p>
         <h2 class="rv">Quatro dimensões para <em>voltares a ti</em></h2>
-        <p class="lead rv">O Método Cuida-te integra autoconhecimento e autocuidado para te ajudar a conheceres-te melhor, reconheceres o teu valor, encontrares equilíbrio e construíres uma vida alinhada com o que desejas.</p>
+        <p class="lead rv">O Método Cuida-te integra autoconhecimento e autocuidado em quatro dimensões. Não é um percurso rígido: podes começar pela que corresponde ao teu momento.</p>
       </div>
 
       <div class="metodo">
@@ -551,18 +544,6 @@ p + p{margin-top:16px}
         </div>
       </div>
 
-      <div class="como split split--topo">
-        <div>
-          <h3 class="rv">Como funciona</h3>
-          <p class="rv" style="margin-top:14px;color:var(--texto-suave)">O método não é um percurso rígido. O autoconhecimento é a base, mas podes começar pela dimensão que corresponde ao teu momento.</p>
-        </div>
-        <ol class="lista">
-          <li class="rv"><div><h3>Por dimensão</h3><p>Trabalhas só Identidade, Valor, Equilíbrio ou Propósito.</p></div></li>
-          <li class="rv" style="--i:1"><div><h3>Processo integrado</h3><p>Acompanhamento personalizado pelas quatro dimensões, ao teu ritmo.</p></div></li>
-          <li class="rv" style="--i:2"><div><h3>Experiências temáticas</h3><p>Workshops, programas de grupo e masterclasses sobre uma dimensão ou tema.</p></div></li>
-        </ol>
-      </div>
-
       <div class="roda-cta rv">
         <img src="assets/img/simbolo.png" alt="" width="72" height="72">
         <div>
@@ -585,17 +566,9 @@ p + p{margin-top:16px}
         <div>
           <p class="eyebrow rv">Quem é a Daniela</p>
           <h2 class="rv">Conhece bem os bastidores <em>da decisão</em></h2>
-          <p class="lead rv">Daniela Pizarro é Life Coach e SelfCare Coach e trabalha em coaching e desenvolvimento pessoal desde 2019.</p>
-          <p class="rv">Antes do coaching construiu um percurso diversificado em consultoria, marketing, coordenação e gestão de projetos, eventos e desenvolvimento de pessoas. Começou numa grande empresa nacional e viveu quatro anos de experiência profissional internacional em São Paulo.</p>
-          <p class="rv">Aos 35 anos o corpo deu o primeiro sinal de que algo precisava de mudar mas, como a maioria de nós, ignorou os sinais e continuou. Foi mãe aos 43 e, aos 45, quando o corpo e a mente lhe pediram novamente uma mudança, deixou um emprego fixo que já não lhe trazia alegria nem propósito e decidiu empreender.</p>
-          <p class="rv">Desde então investe em autoconhecimento e formação, e esse caminho aprofundou o seu interesse pelo comportamento humano, pela inteligência emocional e pelo bem-estar integral. É a criadora do Método Cuida-te.</p>
-
-          <ol class="linha-tempo" id="linhaTempo">
-            <li><strong>4</strong><small>anos</small><p>de experiência profissional internacional em São Paulo</p></li>
-            <li><strong>35</strong><small>anos</small><p>o corpo deu o primeiro sinal de que algo precisava de mudar</p></li>
-            <li><strong>43</strong><small>anos</small><p>foi mãe</p></li>
-            <li><strong>45</strong><small>anos</small><p>deixou o emprego fixo e decidiu empreender</p></li>
-          </ol>
+          <p class="lead rv">Life Coach e SelfCare Coach desde 2019, criadora do Método Cuida-te.</p>
+          <p class="rv">Antes do coaching fez carreira em consultoria, marketing e gestão de projetos, com quatro anos de experiência internacional em São Paulo.</p>
+          <!-- PENDENTE: vídeo de 30 s da Daniela ("Olá, sou a Daniela…") entra aqui quando ela o enviar -->
 
           <div class="credenciais rv">
             <h3>Formação</h3>
@@ -608,6 +581,26 @@ p + p{margin-top:16px}
           </div>
         </div>
       </div>
+
+      <!-- A história pelas idades (10/12): cada idade ocupa o ecrã. Fotos PENDENTES: pôr <img class="idade__foto"> dentro de .idade__texto quando houver -->
+      <ol class="idades">
+        <li class="idade" style="--c:var(--identidade)">
+          <p class="idade__num"><span>35</span><small>anos</small></p>
+          <div class="idade__texto rv"><p>O corpo deu o primeiro sinal de que algo precisava de mudar. Como a maioria de nós, ignorou os sinais e continuou.</p></div>
+        </li>
+        <li class="idade" style="--c:#C98A12">
+          <p class="idade__num"><span>43</span><small>anos</small></p>
+          <div class="idade__texto rv"><p>Foi mãe.</p></div>
+        </li>
+        <li class="idade" style="--c:var(--equilibrio)">
+          <p class="idade__num"><span>45</span><small>anos</small></p>
+          <div class="idade__texto rv"><p>O corpo e a mente pediram-lhe mudança outra vez. Deixou um emprego que já não lhe trazia alegria nem propósito e decidiu empreender.</p></div>
+        </li>
+        <li class="idade" style="--c:var(--proposito)">
+          <p class="idade__num idade__num--hoje"><span>Hoje</span></p>
+          <div class="idade__texto rv"><p>Acompanha mulheres a conhecerem-se, a reconhecerem o seu valor e a cuidarem de si, com o Método Cuida-te.</p></div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -619,35 +612,72 @@ p + p{margin-top:16px}
         <h2 class="rv">Escolhe o acompanhamento <em>certo para ti</em></h2>
         <p class="lead rv">Todos começam da mesma forma, com uma conversa gratuita de 30 minutos para perceber o teu pedido e as tuas expectativas.</p>
       </div>
-      <!-- Cartões ao estilo "Formas de trabalhar comigo" (referência do Whelisson, 10/12). Imagens 4:3 PENDENTES: trocar cada .cartao__img vazio por <img src="assets/img/servico-X.webp" alt="..." width="1200" height="900" loading="lazy"> -->
-      <div class="cartoes">
-        <article class="cartao rv">
-          <div class="cartao__img" aria-hidden="true"><span>Imagem 1 · Coaching individual</span></div>
-          <h3>Coaching individual</h3>
-          <p class="cartao__tag">Sessões 1:1, online ou presencial</p>
-          <p>Acompanhamento personalizado, adaptado ao teu pedido e aos teus objetivos. Pode trabalhar uma dimensão do Método Cuida-te ou outros temas como autoconhecimento, autoestima e confiança, autocuidado e equilíbrio, mudança de vida, clareza e decisão ou propósito.</p>
-          <a class="cartao__btn" data-wa="individual" href="#">Quero o coaching individual</a>
+      <!-- Serviços como cartas Points of You (10/12): a pessoa vira a carta para ler. Imagens 3:4 PENDENTES: pôr <img src="assets/img/servico-X.webp" alt="" width="900" height="1200" loading="lazy"> dentro de .carta__img -->
+      <p class="cartas__instr rv">Escolhe uma carta e vira-a.</p>
+      <div class="cartas">
+        <article class="carta rv" style="--c:var(--identidade)">
+          <div class="carta__in">
+            <div class="carta__frente">
+              <div class="carta__img"><span>Imagem 1</span></div>
+              <h3 class="carta__nome">Coaching individual</h3>
+              <button type="button" class="carta__virar" aria-expanded="false" aria-label="Virar a carta: Coaching individual"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Vira a carta</button>
+            </div>
+            <div class="carta__verso" inert>
+              <p class="cartao__tag">Sessões 1:1, online ou presencial</p>
+              <p class="carta__titulo">Coaching individual</p>
+              <p class="carta__texto">Sessões adaptadas ao teu pedido, numa dimensão do método ou noutro tema que precises de trabalhar.</p>
+              <a class="cartao__btn" data-wa="individual" href="#">Quero o coaching individual</a>
+              <button type="button" class="carta__voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Voltar</button>
+            </div>
+          </div>
         </article>
-        <article class="cartao rv" style="--i:1">
-          <div class="cartao__img" aria-hidden="true"><span>Imagem 2 · Mentoria Cuida-te</span></div>
-          <h3>Mentoria Cuida-te</h3>
-          <p class="cartao__tag">Processo individual estruturado</p>
-          <p>Um processo com objetivos definidos e ferramentas práticas, nascido da experiência pessoal e profissional da Daniela. Pode partir de uma dimensão ou integrar as quatro.</p>
-          <a class="cartao__btn" data-wa="mentoria" href="#">Quero a Mentoria Cuida-te</a>
+        <article class="carta rv" style="--c:var(--valor);--i:1">
+          <div class="carta__in">
+            <div class="carta__frente">
+              <div class="carta__img"><span>Imagem 2</span></div>
+              <h3 class="carta__nome">Mentoria Cuida-te</h3>
+              <button type="button" class="carta__virar" aria-expanded="false" aria-label="Virar a carta: Mentoria Cuida-te"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Vira a carta</button>
+            </div>
+            <div class="carta__verso" inert>
+              <p class="cartao__tag">Processo individual estruturado</p>
+              <p class="carta__titulo">Mentoria Cuida-te</p>
+              <p class="carta__texto">Um processo estruturado, com objetivos definidos e ferramentas práticas, por uma ou pelas quatro dimensões.</p>
+              <a class="cartao__btn" data-wa="mentoria" href="#">Quero a Mentoria Cuida-te</a>
+              <button type="button" class="carta__voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Voltar</button>
+            </div>
+          </div>
         </article>
-        <article class="cartao rv" style="--i:2">
-          <div class="cartao__img" aria-hidden="true"><span>Imagem 3 · Coaching de grupo</span></div>
-          <h3>Coaching de grupo</h3>
-          <p class="cartao__tag">Turmas em março e setembro</p>
-          <p>Um programa em grupo do Método Cuida-te para trabalhar temas comuns, partilhar experiências e criar novas estratégias de mudança.</p>
-          <a class="cartao__btn" data-wa="grupo" href="#">Quero entrar na próxima turma</a>
+        <article class="carta rv" style="--c:var(--equilibrio);--i:2">
+          <div class="carta__in">
+            <div class="carta__frente">
+              <div class="carta__img"><span>Imagem 3</span></div>
+              <h3 class="carta__nome">Coaching de grupo</h3>
+              <button type="button" class="carta__virar" aria-expanded="false" aria-label="Virar a carta: Coaching de grupo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Vira a carta</button>
+            </div>
+            <div class="carta__verso" inert>
+              <p class="cartao__tag">Turmas em março e setembro</p>
+              <p class="carta__titulo">Coaching de grupo</p>
+              <p class="carta__texto">O Método Cuida-te em grupo, para partilhar experiências e criar novas estratégias de mudança.</p>
+              <a class="cartao__btn" data-wa="grupo" href="#">Quero entrar na próxima turma</a>
+              <button type="button" class="carta__voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Voltar</button>
+            </div>
+          </div>
         </article>
-        <article class="cartao rv" style="--i:3">
-          <div class="cartao__img" aria-hidden="true"><span>Imagem 4 · Workshops</span></div>
-          <h3>Workshops e experiências</h3>
-          <p class="cartao__tag">Sessões práticas em grupo</p>
-          <p><b>Workshops Points of You®</b>, com ferramentas visuais que estimulam a reflexão e o autoconhecimento, <b>O Meu Mapa Cuida-te</b>, um vision board para a tua visão de futuro, e <b>workshops temáticos</b> dedicados a cada dimensão.</p>
-          <a class="cartao__btn" data-wa="workshops" href="#">Quero ir a um workshop</a>
+        <article class="carta rv" style="--c:var(--acento-claro);--i:3">
+          <div class="carta__in">
+            <div class="carta__frente">
+              <div class="carta__img"><span>Imagem 4</span></div>
+              <h3 class="carta__nome">Workshops e experiências</h3>
+              <button type="button" class="carta__virar" aria-expanded="false" aria-label="Virar a carta: Workshops e experiências"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Vira a carta</button>
+            </div>
+            <div class="carta__verso" inert>
+              <p class="cartao__tag">Sessões práticas em grupo</p>
+              <p class="carta__titulo">Workshops e experiências</p>
+              <p class="carta__texto">Points of You®, O Meu Mapa Cuida-te (vision board) e workshops temáticos por dimensão.</p>
+              <a class="cartao__btn" data-wa="workshops" href="#">Quero ir a um workshop</a>
+              <button type="button" class="carta__voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Voltar</button>
+            </div>
+          </div>
         </article>
       </div>
     </div>
@@ -658,8 +688,8 @@ p + p{margin-top:16px}
     <div class="wrap">
       <div class="sec-cab">
         <p class="eyebrow rv">Começa por aqui</p>
-        <h2 class="rv">Duas formas gratuitas de dar <em>o primeiro passo</em></h2>
-        <p class="lead rv">Podes conhecer a Daniela e experimentar o método antes de decidires qualquer acompanhamento.</p>
+        <h2 class="tit">Não precisas de esperar que alguma coisa mude para <em>começares a cuidar de ti</em></h2>
+        <p class="lead rv">Podes começar agora, a partir de onde estás, com uma de duas formas gratuitas.</p>
       </div>
       <div class="passos">
         <article class="passo rv">
@@ -688,7 +718,6 @@ p + p{margin-top:16px}
         <h2 class="rv">Perguntas <em>frequentes</em></h2>
       </div>
       <div class="faq rv">
-        <details><summary>Tenho de trabalhar as quatro dimensões?</summary><div class="faq__r"><div><p>Não. Podes começar pela dimensão que corresponde ao teu momento e, se fizer sentido, avançar depois para o processo integrado.</p></div></div></details>
         <details><summary>As sessões são online ou presenciais?</summary><div class="faq__r"><div><p>O coaching individual pode ser online ou presencial. Na conversa gratuita escolhemos o formato que funciona melhor para ti.</p></div></div></details>
         <details><summary>Para que serve a conversa gratuita de 30 minutos?</summary><div class="faq__r"><div><p>Para perceber o teu pedido e as tuas expectativas e escolher contigo o acompanhamento certo. Podes marcá-la <a class="link" data-wa="faq" href="#">pelo WhatsApp</a>.</p></div></div></details>
         <details><summary>Quando começam as turmas de grupo?</summary><div class="faq__r"><div><p>As turmas do coaching de grupo abrem em março e setembro. Envia uma mensagem <a class="link" data-wa="turmas" href="#">pelo WhatsApp</a> para saberes as datas da próxima.</p></div></div></details>
@@ -697,16 +726,6 @@ p + p{margin-top:16px}
     </div>
   </section>
 
-  <!-- FECHO -->
-  <section class="sec sec--escura fecho" id="fecho">
-    <div class="wrap">
-      <p class="eyebrow rv">Daniela Pizarro · Método Cuida-te</p>
-      <h2 class="tit">Não precisas de esperar que alguma coisa mude para <em>começares a cuidar de ti</em></h2>
-      <p class="lead rv">Podes começar agora, a partir de onde estás, com aquilo que és e com aquilo que desejas construir.</p>
-      <a class="btn rv" data-wa="fecho" data-iman href="#">Quero marcar a minha conversa gratuita <span class="seta">→</span></a>
-      <p class="micro rv" style="color:rgba(255,255,255,.66)">Conversa gratuita de 30 minutos, para escolhermos juntas o melhor caminho.</p>
-    </div>
-  </section>
 </main>
 
 <footer class="rodape" id="contacto">
@@ -752,7 +771,7 @@ const DADOS = {
     conversa:   'Olá Daniela! Quero marcar a minha conversa gratuita de 30 minutos.',
     faq:        'Olá Daniela! Quero marcar a conversa gratuita de 30 minutos.',
     turmas:     'Olá Daniela! Quando começa a próxima turma do coaching de grupo?',
-    fecho:      'Olá Daniela! Quero marcar a minha conversa gratuita de 30 minutos.',
+    espelho:    'Olá Daniela! Reconheci-me nas frases do teu site e gostava de marcar a conversa gratuita de 30 minutos.',
     rodape:     'Olá Daniela! Tenho uma dúvida.'
   }
 };
@@ -814,7 +833,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
 }), {threshold:.15, rootMargin:'0px 0px -6% 0px'});
 /* a cortina do topo é vigiada pela figura (a foto começa invisível) */
-document.querySelectorAll('.rv,.tit,.hero__figura,.linha-tempo').forEach(el => io.observe(el));
+document.querySelectorAll('.rv,.tit,.idade').forEach(el => io.observe(el));
 
 /* Manifesto: as palavras acendem à medida que se lê */
 const man = document.getElementById('manifesto');
@@ -853,28 +872,28 @@ dims.forEach((d, i) => {
   d.querySelector('.dim__cab').prepend(mini);
 });
 
-/* Fecho: o círculo abre à medida que a secção entra no ecrã */
-const fecho = document.getElementById('fecho');
-let pedFecho = false;
-function abrirFecho() {
-  pedFecho = false;
-  const r = fecho.getBoundingClientRect(), vh = innerHeight;
-  const prog = Math.min(1, Math.max(0, (vh - r.top) / (vh * .4)));
-  fecho.style.setProperty('--raio', (12 + prog * 138).toFixed(1) + '%');
-}
-if (!semMovimento) { addEventListener('scroll', () => { if (!pedFecho) { pedFecho = true; requestAnimationFrame(abrirFecho); } }, {passive:true}); abrirFecho(); }
+/* Espelho: "sou eu" em cada frase; à primeira, aparece o convite */
+const espFim = document.getElementById('espelhoFim'), espConta = document.getElementById('espelhoConta');
+const espFrases = [...document.querySelectorAll('.espelho__frase')];
+espFrases.forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  const n = espFrases.filter(x => x.getAttribute('aria-pressed') === 'true').length;
+  if (n) espConta.textContent = `Reconheceste-te em ${n} de ${espFrases.length}`;
+  espFim.classList.toggle('on', n > 0);
+}));
 
-/* Botão magnético do fecho: segue o cursor uns píxeis (só com rato) */
-if (!semMovimento && matchMedia('(hover:hover)').matches) {
-  document.querySelectorAll('[data-iman]').forEach(b => {
-    b.style.transition = 'opacity .9s var(--ease),transform .5s var(--ease),color .38s var(--ease),border-color .38s';
-    b.addEventListener('pointermove', e => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`;
-    });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
-}
+/* Cartas: virar e voltar (a face escondida fica inerte para o teclado e leitores de ecrã) */
+document.querySelectorAll('.carta').forEach(c => {
+  const frente = c.querySelector('.carta__frente'), verso = c.querySelector('.carta__verso'), virar = c.querySelector('.carta__virar');
+  const set = on => {
+    c.classList.toggle('virada', on);
+    verso.inert = !on; frente.inert = on;
+    virar.setAttribute('aria-expanded', on);
+    (on ? verso.querySelector('a') : virar).focus({preventScroll:true});
+  };
+  virar.addEventListener('click', () => set(true));
+  c.querySelector('.carta__voltar').addEventListener('click', () => set(false));
+});
 
 /* Header: fundo após 24px, esconde ao descer e volta ao subir */
 const topo = document.getElementById('topo');
@@ -902,10 +921,10 @@ document.getElementById('fecharMenu').addEventListener('click', () => setMenu(fa
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-/* CTA fixo mobile: aparece depois do hero, some no fecho e no rodapé */
+/* CTA fixo mobile: aparece depois do hero, some no "Começa por aqui" e no rodapé */
 const cta = document.getElementById('ctaFixo');
 const hero = document.querySelector('.hero');
-const fim = [document.getElementById('fecho'), document.querySelector('.rodape')];
+const fim = [document.getElementById('comecar'), document.querySelector('.rodape')];
 let passouHero = false, noFim = false;
 const upd = () => cta.classList.toggle('on', passouHero && !noFim);
 new IntersectionObserver(([e]) => { passouHero = !e.isIntersecting; upd(); }).observe(hero);
