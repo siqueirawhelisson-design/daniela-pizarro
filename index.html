@@ -418,9 +418,75 @@ p + p{margin-top:16px}
 /* ---------- Reveal genérico (texto corrido) ---------- */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
 .js .rv.in{opacity:1;transform:none}
+
+/* ---------- Movimento v2 (10/12): cada tipo de elemento entra à sua maneira ---------- */
+/* texto corrido: sobe e ganha foco (sai de um ligeiro desfoque) */
+.js .rv{filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease),clip-path 1.2s var(--ease-io);transition-delay:calc(var(--i,0) * 90ms)}
+.js .rv.in{filter:none}
+/* etiquetas: escrevem-se da esquerda para a direita */
+.js .eyebrow.rv,.js .idades__tit.rv{opacity:1;transform:none;filter:none;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 100% 0/220% 100% no-repeat;transition:-webkit-mask-position 1.3s var(--ease-io),mask-position 1.3s var(--ease-io)}
+.js .eyebrow.rv.in,.js .idades__tit.rv.in{-webkit-mask-position:0 0;mask-position:0 0}
+/* espelho: as frases chegam alternadas, uma de cada lado */
+.js .espelho li.rv:nth-child(odd){transform:translateX(-48px)}
+.js .espelho li.rv:nth-child(even){transform:translateX(48px)}
+.js .espelho li.rv.in{transform:none}
+/* foto da Daniela: abre de baixo para cima e a imagem assenta */
+.sobre__foto{position:relative;overflow:hidden;border-radius:6px}
+.js .sobre__foto.rv{opacity:1;transform:none;filter:none}
+.js .sobre__foto::after{content:"";position:absolute;inset:-1px;background:var(--papel);transform-origin:top;transition:transform 1.5s var(--ease-io)}
+.js .sobre__foto.in::after{transform:scaleY(0)}
+.js .sobre__foto img{transform:scale(1.18);transition:transform 2s var(--ease)}
+.js .sobre__foto.in img{transform:none}
+/* formação: cada certificação entra depois da caixa, com a bolinha a crescer */
+.js .formacao .selos li{opacity:0;transform:translateX(-16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .formacao .selos li::before{transform:translateY(1px) scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.js .formacao.in .selos li{opacity:1;transform:none}
+.js .formacao.in .selos li::before{transform:translateY(1px) scale(1)}
+.js .formacao .selos li:nth-child(1),.js .formacao .selos li:nth-child(1)::before{transition-delay:.35s}
+.js .formacao .selos li:nth-child(2),.js .formacao .selos li:nth-child(2)::before{transition-delay:.47s}
+.js .formacao .selos li:nth-child(3),.js .formacao .selos li:nth-child(3)::before{transition-delay:.59s}
+.js .formacao .selos li:nth-child(4),.js .formacao .selos li:nth-child(4)::before{transition-delay:.71s}
+/* idades: a frase entra pela direita depois do número */
+.js .idade__texto.rv{transform:translateX(40px);transition-delay:.25s}
+.js .idade__texto.rv.in{transform:none}
+/* cartas: são dadas como um baralho, saem todas do meio e abrem em leque */
+@media (min-width:1101px){
+  .js .carta.rv{filter:none;transform:translate(var(--dx),70px) rotate(var(--rot));transition:opacity .6s var(--ease),transform 1.2s cubic-bezier(.2,.85,.25,1);transition-delay:calc(var(--i,0) * 110ms)}
+  .js .carta.rv.in{transform:none}
+  .carta:nth-child(1){--dx:150%;--rot:-9deg}
+  .carta:nth-child(2){--dx:50%;--rot:-3deg}
+  .carta:nth-child(3){--dx:-50%;--rot:3deg}
+  .carta:nth-child(4){--dx:-150%;--rot:9deg}
+}
+/* começa por aqui: a linha de cima de cada passo desenha-se */
+.passo{border-top:0;background:linear-gradient(rgba(38,64,63,.35),rgba(38,64,63,.35)) left top/100% 1px no-repeat}
+.js .passo.rv{background-size:0 1px;transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease),background-size 1.4s var(--ease-io)}
+.js .passo.rv.in{background-size:100% 1px}
+/* conversa: a janela sobe e a primeira mensagem da Daniela chega a seguir */
+.js .chat.rv{filter:none;transform:translateY(56px) scale(.96)}
+.js .chat.rv.in{transform:none}
+.js .chat:not(.in) .msg{animation-play-state:paused}
+.js .chat .chat__fio .msg:first-child{animation-delay:.7s}
+/* topo: a Daniela sobe ao carregar a página */
+.js .hero__foto{animation:subir 1.6s var(--ease) .15s both}
+@keyframes subir{from{opacity:0;transform:translateY(60px)}}
+@media (max-width:900px){@keyframes subir{from{opacity:0;transform:translateX(50%) translateY(60px)}to{opacity:1;transform:translateX(50%)}}}
+/* ligado ao scroll (navegadores que suportam): secções de cor abrem como uma página, números das idades com paralaxe */
+@supports (animation-timeline:view()){
+  .sec--escura,.sec--girassol{animation:abrir linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes abrir{from{clip-path:inset(0 4% 0 4% round 32px)}to{clip-path:inset(0 0 0 0 round 0)}}
+  .idade__num{animation:flutuar linear both;animation-timeline:view();animation-range:cover}
+  @keyframes flutuar{from{translate:0 50px}to{translate:0 -50px}}
+  .sobre__foto img{animation:deslizar linear both;animation-timeline:view();animation-range:cover;scale:1.08}
+  @keyframes deslizar{from{translate:0 -4%}to{translate:0 4%}}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .idade__num span,.js .rv,.js .tit .w > span,.js .mascara,.js .mascara img{opacity:1;transform:none;clip-path:none}
+  .js .idade__num span,.js .rv,.js .tit .w > span,.js .mascara,.js .mascara img,.js .sobre__foto img,.js .formacao .selos li,.js .formacao .selos li::before{opacity:1;transform:none;clip-path:none;filter:none}
+  .js .sobre__foto::after{display:none}
+  .js .eyebrow.rv,.js .idades__tit.rv{-webkit-mask:none;mask:none}
+  .js .passo.rv{background-size:100% 1px}
   .js .manifesto .p{opacity:1}
 }
 </style>
@@ -492,7 +558,7 @@ p + p{margin-top:16px}
     <div class="wrap">
       <div class="sec-cab">
         <p class="eyebrow rv">Para quem é</p>
-        <h2 class="rv">Para mulheres que decidiram <em>investir em si</em></h2>
+        <h2 class="tit">Para mulheres que decidiram <em>investir em si</em></h2>
       </div>
       <!-- Espelho (10/12): frases na voz de quem visita; toca em "sou eu" e, no fim, aparece o convite -->
       <p class="espelho__instr rv">Toca nas frases em que te reconheces.</p>
@@ -515,7 +581,7 @@ p + p{margin-top:16px}
     <div class="wrap">
       <div class="sec-cab">
         <p class="eyebrow rv">Método Cuida-te</p>
-        <h2 class="rv">Quatro dimensões para <em>voltares a ti</em></h2>
+        <h2 class="tit">Quatro dimensões para <em>voltares a ti</em></h2>
         <p class="lead rv">O Método Cuida-te integra autoconhecimento e autocuidado em quatro dimensões. Não é um percurso rígido: podes começar pela que corresponde ao teu momento.</p>
       </div>
 
@@ -580,7 +646,7 @@ p + p{margin-top:16px}
         </figure>
         <div class="sobre__texto">
           <p class="eyebrow rv">Quem é a Daniela</p>
-          <h2 class="rv">Life Coach e SelfCare Coach, <em>criadora do Método Cuida-te</em></h2>
+          <h2 class="tit">Life Coach e SelfCare Coach, <em>criadora do Método Cuida-te</em></h2>
           <p class="lead rv">Acompanha mulheres a partir dos 40 desde 2019, a reencontrarem-se e a colocarem-se de novo na própria lista de prioridades.</p>
           <p class="rv">Antes do coaching fez carreira em consultoria, marketing e gestão de projetos, com quatro anos de experiência internacional em São Paulo.</p>
           <!-- PENDENTE: vídeo de 30 s da Daniela ("Olá, sou a Daniela…") entra aqui quando ela o enviar -->
@@ -626,7 +692,7 @@ p + p{margin-top:16px}
     <div class="wrap">
       <div class="sec-cab sec-cab--centro">
         <p class="eyebrow rv">Como posso ajudar</p>
-        <h2 class="rv">Escolhe o acompanhamento <em>certo para ti</em></h2>
+        <h2 class="tit">Escolhe o acompanhamento <em>certo para ti</em></h2>
         <p class="lead rv">Todos começam com uma conversa gratuita de 30 minutos.</p>
       </div>
       <!-- Serviços como cartas Points of You (10/12): a pessoa vira a carta para ler. Imagens 3:4 PENDENTES: pôr <img src="assets/img/servico-X.webp" alt="" width="900" height="1200" loading="lazy"> dentro de .carta__img -->
@@ -732,7 +798,7 @@ p + p{margin-top:16px}
     <div class="wrap conversa-sec">
       <div>
         <p class="eyebrow rv">Antes de decidires</p>
-        <h2 class="rv">Pergunta-me <em>o que precisares</em></h2>
+        <h2 class="tit">Pergunta-me <em>o que precisares</em></h2>
         <p class="lead rv">As dúvidas que mais me chegam, respondidas por mim.</p>
       </div>
       <div class="chat rv" id="chat">
