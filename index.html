@@ -10,10 +10,10 @@
 <title>Daniela Pizarro · Life Coach · Método Cuida-te</title>
 <meta name="description" content="Coaching de autoconhecimento e autocuidado para mulheres, com especial enfoque a partir dos 40. Método Cuida-te: Identidade, Valor, Equilíbrio e Propósito.">
 <link rel="icon" href="assets/img/simbolo.png">
-<!-- Poppins no site todo; Lora (700 e itálico 600) só no título do topo, como na referência aprovada a 10/12. Auto-alojar antes de publicar no domínio dela (RGPD). -->
+<!-- Manrope no site todo (letra do site da Sophie Cliff, escolhida a 10/12); Lora no título do topo e nos títulos dos cartões; Poppins só no bloco aprovado das 4 dimensões. Auto-alojar antes de publicar no domínio dela (RGPD). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,700;1,600&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,600&family=Manrope:wght@300;400;500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    IDENTIDADE v2 — a Roda é a marca
@@ -43,8 +43,8 @@
   --equilibrio:#5FA37F;
   --proposito:#26403F;
 
-  --f-titulo:'Poppins', system-ui, sans-serif;
-  --f-corpo:'Poppins', system-ui, sans-serif;
+  --f-titulo:'Manrope', system-ui, sans-serif;
+  --f-corpo:'Manrope', system-ui, sans-serif;
 
   --sec:clamp(84px,11vw,152px);
   --max:1320px;
@@ -172,7 +172,7 @@ p + p{margin-top:16px}
 .hero__arte{position:absolute;right:0;bottom:0;width:62%;height:100%;pointer-events:none}
 .hero__arte svg{position:absolute;inset:0;width:100%;height:100%}
 .hero__arte .frente{z-index:2}
-.hero__foto{position:absolute;z-index:1;bottom:0;right:3%;height:calc(100% - 88px);width:auto;max-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 94%,transparent)}
+.hero__foto{position:absolute;z-index:1;bottom:0;right:3%;height:calc(100% - 100px);max-height:860px;width:auto;max-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 94%,transparent)}
 @media (max-width:900px){
   .hero{display:block;min-height:0;padding-bottom:0}
   .hero__texto{max-width:none}
@@ -296,23 +296,27 @@ p + p{margin-top:16px}
 @media (max-width:620px){.credenciais ul{grid-template-columns:1fr}}
 
 /* ---------- Serviços: linhas largas; ao passar, a cor da linha varre por baixo ---------- */
-.servicos{border-top:1px solid var(--linha)}
-.serv{position:relative;isolation:isolate;display:grid;grid-template-columns:clamp(56px,7vw,96px) .9fr 1.1fr;gap:20px clamp(24px,4vw,64px);padding:clamp(36px,4vw,52px) clamp(0px,1.5vw,20px);border-bottom:1px solid var(--linha)}
-.serv::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--papel);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
-@media (hover:hover){.serv:hover::before{transform:scaleY(1)}}
-.serv__letra{font:300 clamp(2.2rem,3.2vw,2.8rem)/1 var(--f-titulo);color:var(--c)}
-.serv:nth-child(1){--c:var(--identidade)}
-.serv:nth-child(2){--c:#C98A12}  /* girassol escurecido: 3:1, só letra grande */
-.serv:nth-child(3){--c:var(--equilibrio)}
-.serv:nth-child(4){--c:var(--proposito)}
-.serv h3{font-size:clamp(1.3rem,2vw,1.7rem)}
-.serv__tag{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:500;letter-spacing:.06em;color:var(--texto-suave);border:1px solid var(--linha);border-radius:999px;padding:4px 14px}
-.serv__corpo ul{list-style:none;margin-top:14px}
-.serv__corpo li{padding:8px 0 8px 22px;position:relative;font-size:.94rem;color:var(--texto-suave)}
-.serv__corpo li b{font-weight:500;color:var(--tinta)}
-.serv__corpo li::before{content:"";position:absolute;left:0;top:1.3em;width:10px;height:1px;background:var(--acento)}
-.serv__corpo .link{display:inline-block;margin-top:20px;font-size:.92rem}
-@media (max-width:900px){.serv{grid-template-columns:52px 1fr}.serv__corpo{grid-column:2}}
+/* Bloco das 4 dimensões APROVADO (10/12): mantém a Poppins, não mexer */
+.metodo__roda,.dims{--f-titulo:'Poppins', system-ui, sans-serif;--f-corpo:'Poppins', system-ui, sans-serif;font-family:var(--f-corpo)}
+/* Serviços em cartões brancos sobre petróleo (referência "Formas de trabalhar comigo", 10/12) */
+.sec-cab--centro{margin-inline:auto;text-align:center}
+.sec-cab--centro > *{margin-inline:auto}
+.sec-cab--centro h2{max-width:22ch}
+.sec-cab--centro .lead{max-width:56ch}
+.cartoes{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.6vw,24px);align-items:stretch}
+.cartao{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;padding:clamp(18px,1.6vw,24px) clamp(18px,1.6vw,24px) clamp(24px,2.2vw,30px);color:var(--texto)}
+.cartao__img{width:100%;aspect-ratio:4/3;background:var(--nevoa);display:grid;place-items:center;overflow:hidden}
+.cartao__img span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-suave);padding:12px}
+.cartao__img img{width:100%;height:100%;object-fit:cover}
+.sec--escura .cartao h3{margin-top:22px;font:500 clamp(1.35rem,1.7vw,1.6rem)/1.2 'Lora',Georgia,serif;letter-spacing:0;color:var(--tinta)}
+.cartao__tag{margin-top:6px;font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--acento-escuro)}
+.cartao > p:not(.cartao__tag){margin-top:14px;font-size:.95rem;line-height:1.75;color:var(--texto)}
+.cartao b{font-weight:500;color:var(--tinta)}
+.cartao__btn{margin-top:auto;display:inline-block;padding:17px 26px;border-radius:8px;background:var(--tinta);color:#fff;font:600 .8rem/1.3 var(--f-corpo);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .3s}
+.cartao > p:last-of-type{margin-bottom:24px}
+.cartao__btn:hover{background:var(--acento-escuro)}
+@media (max-width:1100px){.cartoes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.cartoes{grid-template-columns:1fr}}
 
 /* ---------- Começa por aqui: a secção girassol (a única cor chapada grande) ---------- */
 .sec--girassol{background:var(--girassol);color:var(--tinta)}
@@ -608,50 +612,42 @@ p + p{margin-top:16px}
   </section>
 
   <!-- SERVIÇOS -->
-  <section class="sec sec--nevoa" id="servicos">
+  <section class="sec sec--escura" id="servicos">
     <div class="wrap">
-      <div class="sec-cab">
+      <div class="sec-cab sec-cab--centro">
         <p class="eyebrow rv">Como posso ajudar</p>
         <h2 class="rv">Escolhe o acompanhamento <em>certo para ti</em></h2>
         <p class="lead rv">Todos começam da mesma forma, com uma conversa gratuita de 30 minutos para perceber o teu pedido e as tuas expectativas.</p>
       </div>
-      <div class="servicos">
-        <article class="serv rv">
-          <span class="serv__letra">A</span>
-          <div><h3>Coaching individual</h3><span class="serv__tag">Sessões 1:1 · online ou presencial</span></div>
-          <div class="serv__corpo">
-            <p>Acompanhamento personalizado, adaptado ao teu pedido e aos teus objetivos. Pode trabalhar uma dimensão do Método Cuida-te ou outros temas como autoconhecimento, autoestima e confiança, autocuidado e equilíbrio, mudança de vida, clareza e decisão ou propósito.</p>
-            <a class="link" data-wa="individual" href="#">Marca uma conversa gratuita de 30 minutos →</a>
-          </div>
+      <!-- Cartões ao estilo "Formas de trabalhar comigo" (referência do Whelisson, 10/12). Imagens 4:3 PENDENTES: trocar cada .cartao__img vazio por <img src="assets/img/servico-X.webp" alt="..." width="1200" height="900" loading="lazy"> -->
+      <div class="cartoes">
+        <article class="cartao rv">
+          <div class="cartao__img" aria-hidden="true"><span>Imagem 1 · Coaching individual</span></div>
+          <h3>Coaching individual</h3>
+          <p class="cartao__tag">Sessões 1:1, online ou presencial</p>
+          <p>Acompanhamento personalizado, adaptado ao teu pedido e aos teus objetivos. Pode trabalhar uma dimensão do Método Cuida-te ou outros temas como autoconhecimento, autoestima e confiança, autocuidado e equilíbrio, mudança de vida, clareza e decisão ou propósito.</p>
+          <a class="cartao__btn" data-wa="individual" href="#">Quero o coaching individual</a>
         </article>
-        <article class="serv rv">
-          <span class="serv__letra">B</span>
-          <div><h3>Mentoria Cuida-te</h3><span class="serv__tag">Processo individual estruturado</span></div>
-          <div class="serv__corpo">
-            <p>Um processo com objetivos definidos e ferramentas práticas, nascido da experiência pessoal e profissional da Daniela. Pode partir de uma dimensão ou integrar as quatro.</p>
-            <a class="link" data-wa="mentoria" href="#">Marca uma conversa gratuita de 30 minutos →</a>
-          </div>
+        <article class="cartao rv" style="--i:1">
+          <div class="cartao__img" aria-hidden="true"><span>Imagem 2 · Mentoria Cuida-te</span></div>
+          <h3>Mentoria Cuida-te</h3>
+          <p class="cartao__tag">Processo individual estruturado</p>
+          <p>Um processo com objetivos definidos e ferramentas práticas, nascido da experiência pessoal e profissional da Daniela. Pode partir de uma dimensão ou integrar as quatro.</p>
+          <a class="cartao__btn" data-wa="mentoria" href="#">Quero a Mentoria Cuida-te</a>
         </article>
-        <article class="serv rv">
-          <span class="serv__letra">C</span>
-          <div><h3>Coaching de grupo</h3><span class="serv__tag">Turmas em março e setembro</span></div>
-          <div class="serv__corpo">
-            <p>Um programa em grupo do Método Cuida-te para trabalhar temas comuns, partilhar experiências e criar novas estratégias de mudança.</p>
-            <a class="link" data-wa="grupo" href="#">Marca uma conversa gratuita de 30 minutos →</a>
-          </div>
+        <article class="cartao rv" style="--i:2">
+          <div class="cartao__img" aria-hidden="true"><span>Imagem 3 · Coaching de grupo</span></div>
+          <h3>Coaching de grupo</h3>
+          <p class="cartao__tag">Turmas em março e setembro</p>
+          <p>Um programa em grupo do Método Cuida-te para trabalhar temas comuns, partilhar experiências e criar novas estratégias de mudança.</p>
+          <a class="cartao__btn" data-wa="grupo" href="#">Quero entrar na próxima turma</a>
         </article>
-        <article class="serv rv">
-          <span class="serv__letra">D</span>
-          <div><h3>Workshops e experiências</h3><span class="serv__tag">Sessões práticas em grupo</span></div>
-          <div class="serv__corpo">
-            <p>Sessões práticas e participativas, em grupo.</p>
-            <ul>
-              <li><b>Workshops Points of You®</b>, com ferramentas visuais e associativas que estimulam a reflexão, a comunicação e o autoconhecimento.</li>
-              <li><b>O Meu Mapa Cuida-te</b>, um workshop de vision board para construíres a tua visão de futuro, objetivos e intenções.</li>
-              <li><b>Workshops temáticos</b> dedicados a cada dimensão: Identidade, Valor, Equilíbrio e Propósito.</li>
-            </ul>
-            <a class="link" data-wa="workshops" href="#">Marca uma conversa gratuita de 30 minutos →</a>
-          </div>
+        <article class="cartao rv" style="--i:3">
+          <div class="cartao__img" aria-hidden="true"><span>Imagem 4 · Workshops</span></div>
+          <h3>Workshops e experiências</h3>
+          <p class="cartao__tag">Sessões práticas em grupo</p>
+          <p><b>Workshops Points of You®</b>, com ferramentas visuais que estimulam a reflexão e o autoconhecimento, <b>O Meu Mapa Cuida-te</b>, um vision board para a tua visão de futuro, e <b>workshops temáticos</b> dedicados a cada dimensão.</p>
+          <a class="cartao__btn" data-wa="workshops" href="#">Quero ir a um workshop</a>
         </article>
       </div>
     </div>
