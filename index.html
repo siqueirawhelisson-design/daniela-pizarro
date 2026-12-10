@@ -267,14 +267,26 @@ p + p{margin-top:16px}
 @media (max-width:860px){.roda-cta{grid-template-columns:1fr}.roda-cta img{width:56px;height:56px}}
 
 /* ---------- Sobre: retrato grande à esquerda, percurso em linha do tempo ---------- */
-.sobre{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--gap-col);align-items:start}
-.sobre__foto{margin:0 22px 22px 0}
-.sobre__foto > div{position:relative;isolation:isolate}
-.sobre__foto > div::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;background:var(--equilibrio);transform:translate(22px,22px);transition:transform 1.2s var(--ease) .35s}
-.js .sobre__foto:not(.in) > div::before{transform:none}
-.sobre__foto img{border-radius:6px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
-.sobre__foto figcaption{margin-top:36px;font-size:.8rem;color:var(--texto-suave)}
-@media (max-width:1000px){.sobre{grid-template-columns:1fr}.sobre__foto{max-width:380px}}
+/* Quem é a Daniela: foto a meia página, encostada à borda, com o nome por cima */
+.sobre-sec{padding-top:0}
+.sobre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(32px,6vw,96px)}
+.sobre__foto{position:relative;margin:0;height:min(92svh,860px);overflow:hidden}
+.sobre__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.sobre__foto::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(to top,rgba(20,32,31,.62),transparent)}
+.sobre__nome{position:absolute;z-index:1;left:clamp(20px,4vw,56px);bottom:clamp(20px,3.5vw,48px);font:700 clamp(2.6rem,5.4vw,5.2rem)/.95 'Lora',Georgia,serif;letter-spacing:-.02em;color:#fff}
+.sobre__texto{padding:clamp(48px,6vw,96px) var(--pad) clamp(48px,6vw,96px) 0;max-width:600px}
+.sobre__texto h2{font-size:clamp(2.2rem,4vw,3.6rem)}
+.sobre__texto .lead{margin-top:24px}
+.sobre__texto .lead + p{margin-top:14px}
+@media (max-width:900px){.sobre{grid-template-columns:1fr;gap:0}.sobre__foto{height:min(78svh,620px)}.sobre__texto{padding:44px var(--pad) 0;max-width:none}}
+/* Formação em 4 selos, cada um com a cor de uma dimensão */
+.selos{margin-top:clamp(56px,7vw,96px)}
+.selos__tit{font:600 .74rem/1.6 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-escuro)}
+.selos ul{list-style:none;margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,24px)}
+.selos li{padding:22px 0 0;border-top:3px solid var(--c)}
+.selos strong{display:block;font:500 clamp(1.1rem,1.4vw,1.3rem)/1.25 'Lora',Georgia,serif;color:var(--tinta)}
+.selos span{display:block;margin-top:8px;font-size:.88rem;line-height:1.5;color:var(--texto-suave)}
+@media (max-width:900px){.selos ul{grid-template-columns:1fr 1fr;row-gap:28px}}
 /* A história pelas idades: número enorme que sobe por máscara, frase grande ao lado */
 .idades{list-style:none;margin-top:clamp(72px,9vw,128px);border-top:1px solid var(--linha)}
 .idade{min-height:min(58svh,540px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(40px,5vw,72px) 0;border-bottom:1px solid var(--linha)}
@@ -288,12 +300,6 @@ p + p{margin-top:16px}
 .idade__texto .idade__lema{font-style:italic;font-weight:600;font-size:clamp(1.8rem,3.4vw,3rem);color:var(--acento);max-width:16ch}
 .idade__foto{margin-top:28px;width:min(100%,360px);aspect-ratio:4/5;object-fit:cover;border-radius:4px}
 @media (max-width:760px){.idade{grid-template-columns:1fr;min-height:0}}
-.credenciais{margin-top:clamp(48px,6vw,72px)}
-.credenciais h3{font:600 .74rem/1.6 var(--f-corpo);letter-spacing:.2em;text-transform:uppercase;color:var(--acento-escuro)}
-.credenciais ul{list-style:none;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
-.credenciais li{padding:12px 0 12px 22px;position:relative;border-bottom:1px solid var(--linha);font-size:.94rem}
-.credenciais li::before{content:"";position:absolute;left:0;top:1.35em;width:10px;height:1px;background:var(--acento)}
-@media (max-width:620px){.credenciais ul{grid-template-columns:1fr}}
 
 /* ---------- Serviços: linhas largas; ao passar, a cor da linha varre por baixo ---------- */
 /* Bloco das 4 dimensões APROVADO (10/12): mantém a Poppins, não mexer */
@@ -576,31 +582,22 @@ p + p{margin-top:16px}
   </section>
 
   <!-- SOBRE -->
-  <section class="sec" id="sobre">
-    <div class="wrap">
-      <div class="sobre">
-        <figure class="sobre__foto rv">
-          <div><img src="assets/img/daniela.webp" alt="Daniela Pizarro, de blazer preto e colar, sobre fundo cinzento" width="1100" height="1077" loading="lazy"></div>
-          <figcaption>Daniela Pizarro, criadora do Método Cuida-te</figcaption>
-        </figure>
-        <div>
-          <p class="eyebrow rv">Quem é a Daniela</p>
-          <h2 class="rv">Conhece bem os bastidores <em>da decisão</em></h2>
-          <p class="lead rv">Life Coach e SelfCare Coach desde 2019, criadora do Método Cuida-te.</p>
-          <p class="rv">Antes do coaching fez carreira em consultoria, marketing e gestão de projetos, com quatro anos de experiência internacional em São Paulo.</p>
-          <!-- PENDENTE: vídeo de 30 s da Daniela ("Olá, sou a Daniela…") entra aqui quando ela o enviar -->
-
-          <div class="credenciais rv">
-            <h3>Formação</h3>
-            <ul>
-              <li>Certificada em Life, Professional &amp; Leader Coaching</li>
-              <li>Facilitadora certificada Points of You®, com workshops regulares</li>
-              <li>Facilitadora certificada Unfolding Your Life Vision</li>
-              <li>Trabalho inspirado nos princípios da medicina de estilo de vida</li>
-            </ul>
-          </div>
-        </div>
+  <section class="sec sobre-sec" id="sobre">
+    <!-- Quem é a Daniela (10/12): foto grande a encostar à borda, nome por cima, título que abre a história das idades -->
+    <div class="sobre">
+      <figure class="sobre__foto">
+        <img src="assets/img/daniela-quente.webp" alt="Daniela Pizarro, de blazer preto e colar" width="1100" height="1077" loading="lazy">
+        <figcaption class="sobre__nome" aria-hidden="true">Daniela<br>Pizarro</figcaption>
+      </figure>
+      <div class="sobre__texto">
+        <p class="eyebrow rv">Quem é a Daniela</p>
+        <h2 class="rv">Também ela ignorou <em>os sinais</em></h2>
+        <p class="lead rv">Life Coach e SelfCare Coach desde 2019, criadora do Método Cuida-te.</p>
+        <p class="rv">Antes do coaching fez carreira em consultoria, marketing e gestão de projetos, com quatro anos de experiência internacional em São Paulo.</p>
+        <!-- PENDENTE: vídeo de 30 s da Daniela ("Olá, sou a Daniela…") entra aqui quando ela o enviar -->
       </div>
+    </div>
+    <div class="wrap">
 
       <!-- A história pelas idades (10/12): cada idade ocupa o ecrã. Fotos PENDENTES: pôr uma imagem com a classe idade__foto dentro de .idade__texto quando houver -->
       <ol class="idades">
@@ -621,6 +618,17 @@ p + p{margin-top:16px}
           <div class="idade__texto rv"><p class="idade__lema">Cuidar de ti não é luxo. É estratégia.</p></div>
         </li>
       </ol>
+
+      <!-- Formação depois da história: primeiro a ligação, depois a credibilidade -->
+      <div class="selos">
+        <p class="selos__tit rv">Formação</p>
+        <ul>
+          <li class="rv" style="--c:var(--identidade)"><strong>Life, Professional &amp; Leader Coaching</strong><span>Certificada</span></li>
+          <li class="rv" style="--c:var(--valor);--i:1"><strong>Points of You®</strong><span>Facilitadora certificada, com workshops regulares</span></li>
+          <li class="rv" style="--c:var(--equilibrio);--i:2"><strong>Unfolding Your Life Vision</strong><span>Facilitadora certificada</span></li>
+          <li class="rv" style="--c:var(--proposito);--i:3"><strong>Medicina de estilo de vida</strong><span>Princípios que inspiram o trabalho</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
