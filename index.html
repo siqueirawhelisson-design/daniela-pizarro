@@ -314,7 +314,7 @@ p + p{margin-top:16px}
 .sec--girassol .eyebrow{color:var(--tinta)}
 .sec--girassol h2 em{color:var(--tinta)}
 .sec--girassol .lead{color:var(--tinta)}
-.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,48px);counter-reset:p}
+.passos{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,3vw,48px);counter-reset:p}
 .passo{border-top:1px solid rgba(38,64,63,.35);padding-top:26px;counter-increment:p;display:flex;flex-direction:column}
 .passo::before{content:"0" counter(p);font:300 clamp(2.8rem,4.2vw,3.8rem)/1 var(--f-titulo);letter-spacing:-.04em;color:var(--tinta)}
 .passo h3{margin-top:18px}
@@ -654,7 +654,7 @@ p + p{margin-top:16px}
     <div class="wrap">
       <div class="sec-cab">
         <p class="eyebrow rv">Começa por aqui</p>
-        <h2 class="rv">Três formas gratuitas de dar <em>o primeiro passo</em></h2>
+        <h2 class="rv">Duas formas gratuitas de dar <em>o primeiro passo</em></h2>
         <p class="lead rv">Podes conhecer a Daniela e experimentar o método antes de decidires qualquer acompanhamento.</p>
       </div>
       <div class="passos">
@@ -666,13 +666,6 @@ p + p{margin-top:16px}
           </div>
         </article>
         <article class="passo rv" style="--i:1">
-          <h3>Masterclass gratuita</h3>
-          <p>Um vídeo de 15 a 20 minutos com workbook, de acesso imediato depois de deixares o teu nome e email.</p>
-          <div class="passo__acao" data-masterclass-acao>
-            <a class="btn btn--linha" data-masterclass href="#">Quero ver a masterclass <span class="seta">→</span></a>
-          </div>
-        </article>
-        <article class="passo rv" style="--i:2">
           <h3>Conversa de 30 minutos</h3>
           <p>Para perceber o teu pedido e as tuas expectativas e escolher o acompanhamento certo para ti.</p>
           <div class="passo__acao">
@@ -744,7 +737,6 @@ const DADOS = {
   email: 'danielapizarro.coach@icloud.com',
   instagram: 'https://www.instagram.com/by_danielapizarro/',
   roda: '',           // PENDENTE: link da avaliação Roda Cuida-te (vazio = botões levam à secção "Começa por aqui")
-  masterclass: '',    // mais tarde: página da masterclass com formulário de nome e email
   mensagens: {
     header:     'Olá Daniela! Vi o teu site e gostava de marcar a conversa gratuita de 30 minutos.',
     menu:       'Olá Daniela! Vi o teu site e gostava de marcar a conversa gratuita de 30 minutos.',
@@ -782,17 +774,12 @@ if (DADOS.instagram) {
   document.getElementById('linhaInsta').hidden = true;
 }
 
-/* Roda Cuida-te e masterclass: enquanto não houver link, o cartão diz "em breve" */
+/* Roda Cuida-te: enquanto não houver link, o cartão diz "em breve" */
 const emBreve = el => { el.innerHTML = '<span class="passo__breve">Disponível em breve</span>'; };
 if (DADOS.roda) {
   document.querySelectorAll('[data-roda]').forEach(a => { a.href = DADOS.roda; a.target = '_blank'; a.rel = 'noopener'; });
 } else {
   document.querySelectorAll('[data-roda-acao]').forEach(emBreve);
-}
-if (DADOS.masterclass) {
-  document.querySelectorAll('[data-masterclass]').forEach(a => { a.href = DADOS.masterclass; a.target = '_blank'; a.rel = 'noopener'; });
-} else {
-  document.querySelectorAll('[data-masterclass-acao]').forEach(emBreve);
 }
 
 /* Partir texto em palavras (mantém <em> e <span>), para os títulos e o manifesto */
