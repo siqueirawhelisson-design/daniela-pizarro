@@ -84,6 +84,15 @@ p + p{margin-top:16px}
 /* ---------- Layout ---------- */
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .sec{padding:var(--sec) 0}
+/* passagens suaves entre secções (10/12): o topo de cada secção começa na cor da anterior e dissolve-se na sua */
+.sec,.rodape{position:relative}
+.sec > .wrap,.rodape > .wrap{position:relative;z-index:1}
+.sec{--cor:var(--papel)}.sec--escura{--cor:var(--tinta)}.sec--nevoa{--cor:var(--nevoa)}.sec--girassol{--cor:var(--girassol)}.rodape{--cor:var(--tinta-2)}
+#para-quem::before,#metodo::before,#sobre::before,#servicos::before,#comecar::before,#faq::before,.rodape::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(110px,14vw,230px);z-index:0;pointer-events:none;background:linear-gradient(to bottom in oklab,var(--antes) 0%, color-mix(in oklab,var(--antes) 74%,var(--cor)) 19%, color-mix(in oklab,var(--antes) 54%,var(--cor)) 34%, color-mix(in oklab,var(--antes) 38%,var(--cor)) 47%, color-mix(in oklab,var(--antes) 28%,var(--cor)) 56.5%, color-mix(in oklab,var(--antes) 19%,var(--cor)) 65%, color-mix(in oklab,var(--antes) 12%,var(--cor)) 73%, color-mix(in oklab,var(--antes) 7%,var(--cor)) 80%, color-mix(in oklab,var(--antes) 4%,var(--cor)) 86%, color-mix(in oklab,var(--antes) 2%,var(--cor)) 91%, var(--cor) 100%)}
+#para-quem,#servicos,.rodape{--antes:var(--papel)}
+#metodo,#comecar{--antes:var(--tinta)}
+#sobre{--antes:var(--nevoa)}
+#faq{--antes:var(--girassol)}
 .sec--nevoa{background:var(--nevoa)}
 .sec--escura{background:var(--tinta);color:rgba(255,255,255,.8)}
 .sec--escura h2,.sec--escura h3{color:#fff}
@@ -153,6 +162,8 @@ p + p{margin-top:16px}
 @media (max-width:900px){.hero{background:linear-gradient(180deg,rgba(253,247,239,.88) 0%,rgba(253,247,239,.7) 50%,rgba(253,247,239,.2) 100%),url(assets/img/hero-lisboa.webp) 70% bottom/cover no-repeat var(--papel)}}
 .hero > .wrap,.topo .wrap{max-width:1600px}
 .hero > .wrap{position:relative;z-index:3;width:100%}
+/* passagem suave do topo para a secção seguinte (10/12): o fundo e a foto dissolvem-se no creme */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(90px,14vw,200px);z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(253,247,239,0),rgba(253,247,239,.55) 45%,var(--papel))}
 .hero__texto{max-width:min(54%,800px)}
 .hero__eyebrow{font:400 clamp(1rem,1.3vw,1.32rem)/1.4 var(--f-corpo);color:var(--tinta);letter-spacing:.01em}
 .hero__eyebrow b{font-weight:300;margin:0 .2em}
@@ -463,8 +474,6 @@ p + p{margin-top:16px}
 @media (max-width:900px){@keyframes subir{from{opacity:0;transform:translateX(50%) translateY(60px)}to{opacity:1;transform:translateX(50%)}}}
 /* ligado ao scroll (navegadores que suportam): secções de cor abrem como uma página, números das idades com paralaxe */
 @supports (animation-timeline:view()){
-  .sec--escura,.sec--girassol{animation:abrir linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-  @keyframes abrir{from{clip-path:inset(0 4% 0 4% round 32px)}to{clip-path:inset(0 0 0 0 round 0)}}
   .idade__num{animation:flutuar linear both;animation-timeline:view();animation-range:cover}
   @keyframes flutuar{from{translate:0 50px}to{translate:0 -50px}}
   .sobre__foto img{animation:deslizar linear both;animation-timeline:view();animation-range:cover;scale:1.08}
